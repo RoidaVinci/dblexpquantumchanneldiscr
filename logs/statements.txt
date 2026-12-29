@@ -1,0 +1,1091 @@
+Quantum.Paper.height_recursion {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F]
+  [InnerProductSpace ℂ F] (U V : Height.Space E F) (j : ℕ) (x : E) :
+  Height.level U V 0 = ⊤ ∧
+    (x ∈ Height.level U V (j + 1) ↔
+      x ∈ Height.level U V j ∧ ∀ X ∈ U, ∀ Y ∈ V, (∀ z ∈ Height.level U V j, X z = Y z) → X x = 0)
+Quantum.Paper.theorem1 {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F}
+  (distinct : General.channelAction A ≠ General.channelAction B) :
+  ((LinearMap.id ∈ Height.crossSpan (Height.space A) (Height.space B) ∨
+        IsLeast {j | Height.level (Height.space A) (Height.space B) j = ⊥} 1) ∧
+      ∃ c C,
+        0 < c ∧
+          0 < C ∧
+            ∀ (n : ℕ),
+              0 < n →
+                0 < Paper.P A B 1 n ∧ c * ↑n ≤ -Real.log (Paper.P A B 1 n) ∧ -Real.log (Paper.P A B 1 n) ≤ C * ↑n) ∨
+    (LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B) ∧
+        (∃ j,
+            Height.level (Height.space A) (Height.space B) j ≠ ⊥ ∧
+              ∀ (k : ℕ),
+                Height.level (Height.space A) (Height.space B) (j + k) =
+                  Height.level (Height.space A) (Height.space B) j) ∧
+          ∃ n, 0 ∈ Paper.errors A B 1 n) ∨
+      LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B) ∧
+        ∃ h,
+          2 ≤ h ∧
+            IsLeast {j | Height.level (Height.space A) (Height.space B) j = ⊥} h ∧
+              ∃ L,
+                0 < L ∧
+                  (∀ (n : ℕ), 0 < Paper.P A B 1 n) ∧
+                    ∃ C, 0 ≤ C ∧ ∀ (n : ℕ), |-Real.log (Paper.P A B 1 n) - L * ↑h ^ n| ≤ C * (↑n + 1)
+Quantum.Paper.theorem1_spans {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {I' J' : Type} [Fintype I'] [Fintype J']
+  {A' : Individual.Channel I' E F} {B' : Individual.Channel J' E F} {h : ℕ} (a : Height.space A' = Height.space A)
+  (b : Height.space B' = Height.space B) (e : LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B))
+  (height : Height.HasHeight (Height.space A) (Height.space B) h) (hh : 1 < h) :
+  ∃ L, 0 < L ∧ Paper.heightLaw (Paper.P A B 1) h L ∧ Paper.heightLaw (Paper.P A' B' 1) h L
+Quantum.Paper.theorem1_parallel {I J : Type} [Fintype I] [Fintype J] {X Y : Type} [Fintype X] [Fintype Y] [Nonempty X]
+  (a : I → FilterPower.Op X Y) (b : J → FilterPower.Op X Y) {d : ℕ}
+  (height : Height.level (FilterPower.spans a) (FilterPower.spans b) (d + 1) = ⊥) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          0 < FilterPower.optimum a b n ∧
+            -Real.log (FilterPower.optimum a b n) ≤ 2 * ↑d * ↑n * Real.log ↑n + 2 * ↑n * Real.log C + Real.log 8
+Quantum.Paper.theorem1_sharp (d : ℕ) (hd : 0 < d) :
+  ∃ k D L C,
+    Height.HasHeight (Height.space (Parallel.Measurement.first d)) (Height.space (Parallel.Measurement.second D))
+        (d + 1) ∧
+      LinearMap.id ∉
+          Height.crossSpan (Height.space (Parallel.Measurement.first d))
+            (Height.space (Parallel.Measurement.second D)) ∧
+        0 < L ∧
+          Paper.heightLaw (Paper.P (Parallel.Measurement.first d) (Parallel.Measurement.second D) 1) (d + 1) L ∧
+            0 ≤ C ∧
+              ∀ (n : ℕ),
+                0 < n →
+                  0 < Parallel.Measurement.optimum D n ∧
+                    |-Real.log (Parallel.Measurement.optimum D n) - 2 * ↑d * ↑n * Real.log ↑n| ≤ C * ↑n
+Quantum.Paper.one_call_power {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] {d : ℕ} (U V : Height.Space E F)
+  (height : IsLeast {j | Height.level U V j = ⊥} (d + 1)) :
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        ∀ δ ∈ Set.Icc 0 (1 / 2),
+          a * δ ^ (d + 1) ≤ 1 - Height.gain U V (1 - δ) ∧ 1 - Height.gain U V (1 - δ) ≤ b * δ ^ (d + 1)
+Quantum.Paper.error_sandwich {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {d : ℕ}
+  (e : LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B))
+  (height : Height.HasHeight (Height.space A) (Height.space B) (d + 1)) (hd : 1 < d + 1) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (n : ℕ),
+        have c := (General.curve A B)^[n] 0;
+        Real.exp (-C * (↑n + 1)) * (1 - c) ≤ 2 * Paper.P A B 1 n ∧ 2 * Paper.P A B 1 n ≤ 1 - c
+Quantum.Paper.backward_rule {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [Nontrivial E]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) {m : ℕ} (hm : 0 < m) (n : ℕ) :
+  IsGreatest (Physical.overlaps A B m n) ((fun t => General.curve A B (t ^ m))^[n] 0)
+Quantum.Paper.perfect_at_budget {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [Nontrivial E]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) {m : ℕ} (hm : 0 < m) (n : ℕ) :
+  0 ∈ Paper.errors A B m n ↔ (fun t => General.curve A B (t ^ m))^[n] 0 = 1
+Quantum.Paper.cutoff_formula (g : ℝ → ℝ) :
+  have U := {u | u ∈ Set.Ioo 0 1 ∧ g u < 1};
+  Cutoff.cutoff g = if U.Nonempty then ↑(sInf ((fun u => Real.log u / Real.log (g u)) '' U)) else ⊤
+Quantum.Paper.theorem2 {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {h m : ℕ} (hm : 0 < m) (hh : 1 < h)
+  (e : LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B))
+  (height : Height.HasHeight (Height.space A) (Height.space B) h) (fast : ↑↑m < Cutoff.cutoff (General.curve A B)) :
+  ∃ p L,
+    (∀ (n : ℕ), p n ∈ FixedSymmetric.risks A B (m - 1) n) ∧
+      0 < L ∧
+        Filter.Tendsto (fun n => -Real.log (1 - (fun t => General.curve A B (t ^ m))^[n] 0) / ↑h ^ n) Filter.atTop
+            (nhds L) ∧
+          Paper.heightLaw p h L ∧ Paper.heightLaw (Paper.P A B m) h L
+Quantum.Paper.theorem2_infinite {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {j m : ℕ} (hm : 0 < m)
+  (e : LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B))
+  (nonzero : Height.level (Height.space A) (Height.space B) j ≠ ⊥)
+  (stable : Height.level (Height.space A) (Height.space B) (j + 1) = Height.level (Height.space A) (Height.space B) j) :
+  (∃ n, 0 ∈ FixedSymmetric.risks A B (m - 1) n) ↔ ↑↑m < Cutoff.cutoff (General.curve A B)
+Quantum.Paper.theorem2_exponential {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E]
+  [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {m : ℕ} (hm : 0 < m)
+  (distinct : General.channelAction A ≠ General.channelAction B)
+  (slow :
+    (LinearMap.id ∈ Height.crossSpan (Height.space A) (Height.space B) ∨
+        Height.HasHeight (Height.space A) (Height.space B) 1) ∨
+      LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B) ∧
+        Height.level (Height.space A) (Height.space B) 1 ≠ ⊥ ∧ Cutoff.cutoff (General.curve A B) ≤ ↑↑m) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (n : ℕ),
+          0 < n → 0 < Paper.P A B m n ∧ c * ↑n ≤ -Real.log (Paper.P A B m n) ∧ -Real.log (Paper.P A B m n) ≤ C * ↑n
+Quantum.Paper.replacement {I J E F : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] {D : Type} [Fintype D]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) (W : Individual.Channel D E F) {η : ℝ}
+  (he : η ∈ Set.Icc 0 1) (n : ℕ) :
+  Crossover.expectation η n (Hidden.clean A B) ≤ Hidden.noisy A B W n η ∧
+    Hidden.noisy A B W n η ≤ Hidden.clean A B n + ↑n * η
+Quantum.Paper.qutrit_transition :
+  ∃ L,
+    0 < L ∧
+      Paper.heightLaw (Paper.P QutritDevice.plus QutritDevice.minus 4) 2 L ∧
+        ∃ c C,
+          0 < c ∧
+            0 < C ∧
+              ∀ (n : ℕ),
+                0 < n →
+                  0 < Paper.P QutritDevice.plus QutritDevice.minus 5 n ∧
+                    c * ↑n ≤ -Real.log (Paper.P QutritDevice.plus QutritDevice.minus 5 n) ∧
+                      -Real.log (Paper.P QutritDevice.plus QutritDevice.minus 5 n) ≤ C * ↑n
+Quantum.Paper.common_mass_jump :
+  IsGreatest (Spin.Jump.fullMasses 0) 1 ∧
+    (∀ z ∈ Set.Ioo 0 1, IsGreatest (Spin.Jump.fullMasses z) (z / 2)) ∧
+      ¬ContinuousWithinAt (fun z => sSup (Spin.Jump.fullMasses z)) (Set.Icc 0 1) 0
+Quantum.Paper.one_qubit (n : ℕ) :
+  have p := Spin.Circuit.optimum Spin.balanced n;
+  (∃ f, Spin.Ports.Experiment Spin.Bit n f ∧ (f true (Spin.front 1) + f false (Spin.front 1)) / 2 = p) ∧
+    (∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (f : Bool → H → ℝ),
+        Spin.Ports.Experiment H n f → ∀ (x : H), ‖x‖ = 1 → p ≤ (f true x + f false x) / 2) ∧
+      IsLeast (Paper.errors QutritDevice.plus QutritDevice.minus 1 n) p
+Quantum.Paper.balanced_rate :
+  (∀ (n : ℕ),
+      0 < Spin.Circuit.optimum Spin.balanced n ∧ Spin.Circuit.optimum Spin.balanced n ≤ 1 / (2 * (2 ^ 2 ^ n - 1))) ∧
+    Paper.heightLaw (Paper.P QutritDevice.plus QutritDevice.minus 1) 2 (Real.log 2)
+Quantum.Paper.phase_capacity {p : ℝ} (hp : p ∈ Set.Ioo 0 1) :
+  have q := 1 + (p * Real.log p + (1 - p) * Real.log (1 - p)) / Real.log 2;
+  Capacity.quantumCapacity (Spin.Coding.phase p) / Real.log 2 = q ∧
+    Capacity.quantumCapacity (Spin.Coding.padded p) / Real.log 2 = q
+Quantum.Paper.capacity_reversal {ε : ℝ} (positive : 0 < ε) :
+  Capacity.quantumCapacity (Individual.Examples.kernel (Individual.Examples.symmetricMemory 1)) = 0 ∧
+    (∃ v L,
+        (∀ (n : ℕ), v n ∈ FixedSymmetric.risks QutritDevice.plus QutritDevice.minus 1 n) ∧
+          0 < L ∧ Paper.heightLaw v 2 L ∧ Paper.heightLaw (Paper.P QutritDevice.plus QutritDevice.minus 2) 2 L) ∧
+      ∃ p ∈ Set.Ioo 0 (1 / 2),
+        Capacity.channel (Spin.Coding.phase p) ∧
+          Capacity.channel (Spin.Coding.padded p) ∧
+            1 - ε < Capacity.quantumCapacity (Spin.Coding.phase p) / Real.log 2 ∧
+              1 - ε < Capacity.quantumCapacity (Spin.Coding.padded p) / Real.log 2 ∧
+                ∀ (n : ℕ),
+                  have e := sInf (Spin.Phase.Measured.risks p (n + 1));
+                  (2 * p) ^ n * (1 / 9 ^ (n + 1) / 4) ≤ e ∧ e ≤ (1 / 3) ^ (n + 1) / 2
+Quantum.Paper.record_penalty {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ} {f : Bool → H → ℝ}
+  {g : ℕ → Bool → H → ℝ} (test : Spin.Ports.Observed H n f g) (x : H) (unit : ‖x‖ = 1) :
+  1 + ∑ i ∈ Finset.range n, (1 - √(1 - ((g i true x - g i false x) / 2) ^ 2)) ≤
+    (f true x + f false x) / 2 / Spin.Circuit.optimum Spin.balanced n
+Quantum.Paper.zero_evidence {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ} {f : Bool → H → ℝ}
+  {g : ℕ → Bool → H → ℝ} (test : Spin.Ports.Observed H n f g) (x : H) (unit : ‖x‖ = 1)
+  (optimal : (f true x + f false x) / 2 = Spin.Circuit.optimum Spin.balanced n) (i : ℕ) :
+  i < n → g i true x = g i false x
+Quantum.Paper.restart_after_loss {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
+  (C : Spin.Ports.Plan H n) (x : H) (unit : ‖x‖ = 1) {i : ℕ} (hi : i < n)
+  (optimal : C.error x = Spin.Circuit.optimum Spin.balanced n) :
+  IsLeast (C.recoveries x i) (Spin.Circuit.optimum Spin.balanced (n - (i + 1)))
+Quantum.Paper.final_sign_flip {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
+  (C : Spin.Ports.Plan H (n + 1)) (x : H) (unit : ‖x‖ = 1)
+  (optimal : C.error x = Spin.Circuit.optimum Spin.balanced (n + 1)) {p : ℝ} (hp : p ∈ Set.Icc 0 (1 / 2)) :
+  IsLeast (C.noisy x p) (p + (1 - 2 * p) * Spin.Circuit.optimum Spin.balanced (n + 1))
+Quantum.Paper.two_call_errors :
+  (26003229e-9 ≤ Spin.Circuit.optimum Spin.balanced 2 ∧ Spin.Circuit.optimum Spin.balanced 2 < 26003230e-9) ∧
+    ∀ e ∈ Spin.Phase.Measured.risks (1 / 2) 2, 4289e-5 ≤ e
+Quantum.Paper.two_call_parallel {G H : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (x : Height.Ref Spin.ParallelTwo.Word G) (unit : ‖x‖ = 1)
+  (M : Spin.ParallelTwo.Out → Height.Ref Spin.ParallelTwo.Word G →ₗᵢ[ℂ] Double H) :
+  4356e-5 ≤ Spin.ParallelTwo.error (1 / 2) x M ∧ 3945e-5 ≤ Spin.ParallelTwo.error 0.48 x M
+Quantum.Paper.two_call_frontier (D : Spin.Optics) {d : ℝ} (hd : d ∈ Set.Icc 0 √D.t) :
+  ∃ X,
+    Spin.Weighted.valid D X ∧
+      d ≤ X.early ∧
+        (∀ (Y : Spin.Point),
+            Spin.Weighted.valid D Y → d ≤ Y.early → Spin.Weighted.score D Y ≤ Spin.Weighted.score D X) ∧
+          IsLeast {p | Spin.Weighted.Accessible D d p} ((1 - Spin.Weighted.score D X) / 2) ∧
+            IsLeast {p | Spin.Weighted.Erased D d p} ((1 - Spin.Weighted.score D X) / 2)
+Quantum.Paper.backup_at_eighty_percent :
+  (∀ (p : ℝ), Spin.Feasible 0.6 p → 3448450429e-11 ≤ p) ∧ ∃ p, Spin.Feasible 0.6 p ∧ p < 3448450440e-11
+Quantum.Paper.announced_loss :
+  (∀ (d p : ℝ), Spin.Recoverable d p → 5227675144838e-14 < (8 * p + (1 - d) / 2) / 9) ∧
+    ∃ d p,
+      Spin.Recoverable d p ∧
+        (8 * p + (1 - d) / 2) / 9 < 5227675144840e-14 ∧
+          p ∈ Set.Ioo 371840356188e-13 371840356189e-13 ∧ (1 - d) / 2 ∈ Set.Ioo 0.1730184780848 0.1730184780850
+Quantum.Paper.trial_predictions {p q : ℝ} (hp : p ∈ Set.Icc 0 1) (hq : q ∈ Set.Icc 0 1) (comparison : 718e-4 ≤ p)
+  (protected_error : q ≤ 5728e-5) : Trials.pass 14000 880 p < 16e-6 ∧ 0.9976 < Trials.pass 14000 880 q
+Quantum.Paper.fixed_schedule (s : List ℕ) (positive : ∀ b ∈ s, 1 ≤ b) :
+  have w := (Spin.Batch.schedule s).w;
+  IsLeast (Spin.Batch.Lab.costs true fun x => x = s) (1 / w) ∧
+    sInf (Spin.Batch.Lab.costs false fun x => x = s) ∈ Set.Icc (1 / w / 2 ^ (s.sum + 4)) (1 / w / 2)
+Quantum.Paper.batch_law {n k : ℕ} (hk : 2 ≤ k) (hn : k ≤ n) (abstention : Bool) :
+  have allowed := fun s => (s.sum = n ∧ ∀ b ∈ s, 1 ≤ b) ∧ s.length ≤ k;
+  have R := sInf (Spin.Batch.Lab.costs abstention allowed);
+  0 < R ∧
+    |-Real.log R - Real.log 3 * (↑n / ↑k) ^ k| ≤ (2 * ↑k * 2 ^ (k - 1) + ↑k + 6) * (↑n ^ (k - 1) * Real.log (3 * ↑n))
+Quantum.Physical.classification {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F}
+  (d : General.channelAction A ≠ General.channelAction B) :
+  (LinearMap.id ∈ Height.crossSpan (Height.space A) (Height.space B) ∨
+        Height.HasHeight (Height.space A) (Height.space B) 1) ∧
+      General.Exponential (Physical.optimum A B 1) ∨
+    (LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B) ∧
+        (∃ j,
+            Height.level (Height.space A) (Height.space B) j ≠ ⊥ ∧
+              ∀ (k : ℕ),
+                Height.level (Height.space A) (Height.space B) (j + k) =
+                  Height.level (Height.space A) (Height.space B) j) ∧
+          ∃ k, 0 ∈ Physical.risks A B 1 k) ∨
+      LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B) ∧
+        ∃ h,
+          2 ≤ h ∧
+            Height.HasHeight (Height.space A) (Height.space B) h ∧ ∃ L, 0 < L ∧ Rate (Physical.optimum A B 1) (↑h) L
+Quantum.Physical.sharp_rate {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {m d : ℕ}
+  (e : LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B))
+  (h : Height.HasHeight (Height.space A) (Height.space B) (d + 1)) (hd : 1 < d + 1) (hm : 0 < m)
+  (fast : ↑↑m < Cutoff.cutoff (General.curve A B)) :
+  ∃ L,
+    0 < L ∧
+      Filter.Tendsto (fun n => Adaptive.loss ((General.step A B m)^[n] 0) / ↑(d + 1) ^ n) Filter.atTop (nhds L) ∧
+        Rate (Physical.optimum A B m) (↑(d + 1)) L ∧ Rate (General.optimum A B m) (↑(d + 1)) L
+Quantum.Physical.sandwich {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {d : ℕ}
+  (e : LinearMap.id ∉ Height.crossSpan (Height.space A) (Height.space B))
+  (h : Height.HasHeight (Height.space A) (Height.space B) (d + 1)) (hd : 1 < d + 1) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (n : ℕ),
+        Real.exp (-C * (↑n + 1)) * (1 - (General.curve A B)^[n] 0) ≤ 2 * Physical.optimum A B 1 n ∧
+          2 * Physical.optimum A B 1 n ≤ 1 - (General.curve A B)^[n] 0
+Quantum.Physical.risks_one {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [Nontrivial E]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) (n : ℕ) : Physical.risks A B 1 n = Hidden.errors A B n
+Quantum.Physical.optimum_one {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [Nontrivial E]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) (n : ℕ) : Physical.optimum A B 1 n = Hidden.clean A B n
+Quantum.FilterPower.all_parallel {I J L S : Type} [Fintype I] [Fintype J] [Fintype L] [Fintype S]
+  (a : I → FilterPower.Op J L) (b : S → FilterPower.Op J L) {d : ℕ}
+  (h : Height.level (FilterPower.spans a) (FilterPower.spans b) (d + 1) = ⊥) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (K : Type) [inst : Fintype K] [inst_1 : DecidableEq K] (x : K × Sharing.Word J n → ℂ),
+            FilterPower.len x = 1 →
+              ∀ (T : FilterPower.Readout K L n),
+                1 / (8 * ((C * ↑n ^ d) ^ n) ^ 2) ≤ FilterPower.risk a b n x T ∧
+                  -Real.log (FilterPower.risk a b n x T) ≤ 2 * ↑d * ↑n * Real.log ↑n + 2 * ↑n * Real.log C + Real.log 8
+Quantum.FilterPower.optimum_bound {I J L S : Type} [Fintype I] [Fintype J] [Fintype L] [Fintype S] [Nonempty J]
+  (a : I → FilterPower.Op J L) (b : S → FilterPower.Op J L) {d : ℕ}
+  (h : Height.level (FilterPower.spans a) (FilterPower.spans b) (d + 1) = ⊥) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          0 < FilterPower.optimum a b n ∧
+            -Real.log (FilterPower.optimum a b n) ≤ 2 * ↑d * ↑n * Real.log ↑n + 2 * ↑n * Real.log C + Real.log 8
+Quantum.Parallel.Measurement.family {h : ℕ} (hh : 0 < h) :
+  ∃ d D L C,
+    Height.HasHeight (Height.space (Parallel.Measurement.first h)) (Height.space (Parallel.Measurement.second D))
+        (h + 1) ∧
+      LinearMap.id ∉
+          Height.crossSpan (Height.space (Parallel.Measurement.first h))
+            (Height.space (Parallel.Measurement.second D)) ∧
+        0 < L ∧
+          Rate (Hidden.clean (Parallel.Measurement.first h) (Parallel.Measurement.second D)) (↑(h + 1)) L ∧
+            Rate (General.optimum (Parallel.Measurement.first h) (Parallel.Measurement.second D) 1) (↑(h + 1)) L ∧
+              0 ≤ C ∧
+                ∀ (n : ℕ),
+                  0 < n →
+                    0 < Parallel.Measurement.optimum D n ∧
+                      |-Real.log (Parallel.Measurement.optimum D n) - 2 * ↑h * ↑n * Real.log ↑n| ≤ C * ↑n
+Quantum.Height.height_power {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F]
+  [InnerProductSpace ℂ F] [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] {A B : Height.Space E F} {d : ℕ}
+  (h : Height.HasHeight A B (d + 1)) :
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        ∀ δ ∈ Set.Icc 0 (1 / 2),
+          a * δ ^ (d + 1) ≤ 1 - Height.gain A B (1 - δ) ∧ 1 - Height.gain A B (1 - δ) ≤ b * δ ^ (d + 1)
+Quantum.Choi.full_height {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} [Nontrivial E] (h : Choi.Full A ∨ Choi.Full B) :
+  Height.HasHeight (Height.space A) (Height.space B) 1
+Quantum.Capacity.Shareable.zero_capacity {A B : Type} [Fintype A] [Fintype B] {K : Capacity.Kernel A B} {m : ℕ}
+  (h : Capacity.Shareable m K) (hm : 2 ≤ m) : Capacity.quantumCapacity K = 0
+Quantum.Physical.Tree.integral {E F I J H G : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E]
+  [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  [FiniteDimensional ℂ G] {A : Individual.Channel I E F} {B : Individual.Channel J E F} {m n : ℕ} {ph : Bool} {Ω : Type}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T : Ω → G →ₗ[ℂ] H} {a b : Ω → H → ℝ}
+  (mass : ∀ (x : G), ∫ (ω : Ω), ‖(T ω) x‖ ^ 2 ∂μ = ‖x‖ ^ 2)
+  (l : ∀ (x : G), MeasureTheory.AEStronglyMeasurable (fun ω => a ω ((T ω) x)) μ)
+  (r : ∀ (x : G), MeasureTheory.AEStronglyMeasurable (fun ω => b ω ((T ω) x)) μ)
+  (cont : ∀ᵐ (ω : Ω) ∂μ, Physical.Tree A B m H n ph (a ω) (b ω)) :
+  Physical.Tree A B m G n ph (fun x => ∫ (ω : Ω), a ω ((T ω) x) ∂μ) fun x => ∫ (ω : Ω), b ω ((T ω) x) ∂μ
+Quantum.Physical.exact_max_all {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) {m : ℕ} [Nontrivial E] (hm : 0 < m) (n : ℕ) :
+  IsGreatest (Physical.overlaps A B m n) ((General.step A B m)^[n] 0)
+Quantum.Physical.perfect_iff_all {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) {m : ℕ} [Nontrivial E] (hm : 0 < m) (n : ℕ) :
+  0 ∈ Physical.risks A B m n ↔ (General.step A B m)^[n] 0 = 1
+Quantum.FixedSymmetric.exact_max_all {E F I J : Type} [Fintype I] [Fintype J] [NormedAddCommGroup E]
+  [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) [Nontrivial E] (m n : ℕ) :
+  IsGreatest {s | FixedSymmetric.attainable A B m n s} ((General.step A B (m + 1))^[n] 0)
+Quantum.Hidden.binomial {E F I J D : Type} [Fintype I] [Fintype J] [Fintype D] [NormedAddCommGroup E]
+  [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  (A : Individual.Channel I E F) (B : Individual.Channel J E F) (W : Individual.Channel D E F) {η : ℝ}
+  (he : η ∈ Set.Icc 0 1) (n : ℕ) :
+  Crossover.expectation η n (Hidden.clean A B) ≤ Hidden.noisy A B W n η ∧
+    Hidden.noisy A B W n η ≤ Hidden.clean A B n + ↑n * η
+Quantum.Hidden.fixed {E F I J D : Type} [Fintype I] [Fintype J] [Fintype D] [NormedAddCommGroup E]
+  [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+  {A : Individual.Channel I E F} {B : Individual.Channel J E F} {η : ℝ}
+  (d : General.channelAction A ≠ General.channelAction B) (W : Individual.Channel D E F) (he : η ∈ Set.Ioo 0 1) :
+  ∃ q ∈ Set.Ioo 0 1, ∀ (n : ℕ), η ^ n / 2 ≤ Hidden.noisy A B W n η ∧ Hidden.noisy A B W n η ≤ q ^ n / 2
+Quantum.QutritDevice.curve_eq {s : ℝ} (hs : s ∈ Set.Icc 0 1) :
+  General.curve QutritDevice.plus QutritDevice.minus s = Qutrit.gain s
+Quantum.QutritDevice.cutoff_interval :
+  4 < Cutoff.cutoff (General.curve QutritDevice.plus QutritDevice.minus) ∧
+    Cutoff.cutoff (General.curve QutritDevice.plus QutritDevice.minus) < 5
+Quantum.QutritDevice.cutoff_iff {m : ℕ} (hm : 0 < m) :
+  ↑↑m < Cutoff.cutoff (General.curve QutritDevice.plus QutritDevice.minus) ↔ m ≤ 4
+Quantum.QutritDevice.imperfect {m : ℕ} (hm : 0 < m) (n : ℕ) :
+  0 ∉ Physical.risks QutritDevice.plus QutritDevice.minus m n
+Quantum.QutritDevice.fixed_fast {m : ℕ} (hu : m + 1 ≤ 4) :
+  ∃ p L,
+    (∀ (n : ℕ), p n ∈ FixedSymmetric.risks QutritDevice.plus QutritDevice.minus m n) ∧
+      0 < L ∧ Rate p 2 L ∧ Rate (Physical.optimum QutritDevice.plus QutritDevice.minus (m + 1)) 2 L
+Quantum.Spin.row_mass {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] (D : Spin.Optics) (T : Spin.Prep H G) (p : Bool) (x : H) :
+  ∑ l, ∑ j, ‖Spin.row D T p l j x‖ ^ 2 = ‖x‖ ^ 2
+Quantum.Spin.singlet {G K : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] (T : G →ₗ[ℂ] K) (u v : G) :
+  (‖T (u + Spin.amp (1 / 4) v)‖ ^ 2 + ‖T (u - Spin.amp (1 / 4) v)‖ ^ 2) / 2 = ‖T u‖ ^ 2 + ‖T v‖ ^ 2 / 4
+Quantum.Spin.raw_to_letter {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] (D : Spin.Optics) (T : Spin.Prep H G) (p l j : Bool) (x : H) :
+  Spin.correct l j (Spin.row D (Spin.tagProbe T) p l j x) = Spin.phase p l (Spin.amp (1 / 2) (Spin.letter D T p l x))
+Quantum.Spin.letter_to_raw {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] (D : Spin.Optics) (T : Spin.Prep H G) (p l j : Bool) (x : H) :
+  Spin.amp (1 / 2) (WithLp.fst (Spin.letter D T p l x) + Spin.sgn j (WithLp.snd (Spin.letter D T p l x))) =
+    if l = true then Spin.row D T p l j x else Spin.sgn p (Spin.sgn j (Spin.row D T p l j x))
+Quantum.Spin.sign_distribution {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] (D : Spin.Optics) (T : Spin.Prep H G) (p l j : Bool) (x : H) :
+  ‖Spin.row D (Spin.tagProbe T) p l j x‖ ^ 2 = 1 / 2 * ‖Spin.letter D T p l x‖ ^ 2
+Quantum.Spin.Jump.positive {z : ℝ} (hz : z ∈ Set.Ioo 0 1) : IsGreatest (Spin.Jump.masses z) (z / 2)
+Quantum.Spin.Jump.zero : IsGreatest (Spin.Jump.masses 0) 1
+Quantum.Spin.Jump.discontinuous : ¬ContinuousWithinAt Spin.Jump.M (Set.Icc 0 1) 0
+Quantum.Spin.Zstep (n : ℕ) : Spin.Z (n + 1) = Spin.Z n ^ 2 / (1 + 2 * Spin.Z n)
+Quantum.Spin.Zvalues : Spin.Z 4 = 1 / 65535 ∧ Spin.Z 5 = 1 / 4294967295
+Quantum.Spin.simple (n : ℕ) {p : ℝ} (hp : 0 ≤ p) :
+  Spin.Play Spin.balanced n p 0 (p * Spin.Z n) ∧ Spin.Play Spin.balanced n p (p * Spin.Z n) 0
+Quantum.Spin.square_bound (n : ℕ) :
+  0 < Spin.Circuit.optimum Spin.balanced n ∧ Spin.Circuit.optimum Spin.balanced n ≤ 1 / (2 * (2 ^ 2 ^ n - 1))
+Quantum.Spin.exact_coefficient : Rate (Physical.optimum QutritDevice.plus QutritDevice.minus 1) 2 (Real.log 2)
+Quantum.Spin.exact_optimum (D : Spin.Optics) (n : ℕ) :
+  IsLeast {e | ∃ u, Spin.Run D n 1 0 e u} (Spin.sheet D n).q ∧ Spin.Play D n 1 0 (Spin.sheet D n).q
+Quantum.Spin.one_qubit_optimum (D : Spin.Optics) (n : ℕ) :
+  (∃ C, C.error (Spin.front 1) 0 / 2 = Spin.Circuit.optimum D n) ∧
+    ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (C : Spin.Circuit D H n) (x : H),
+      ‖x‖ = 1 → Spin.Circuit.optimum D n ≤ C.error x 0 / 2
+Quantum.Spin.physical_run {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] {n : ℕ}
+  {f g : H → ℝ} (T : Hidden.Ideal QutritDevice.plus QutritDevice.minus H n f g) (x y : H) :
+  Spin.admits n (‖x‖ ^ 2) (‖y‖ ^ 2) (f (x + y) + g (x - y))
+Quantum.Spin.physical_lower (n : ℕ) {e : ℝ} (h : e ∈ Physical.risks QutritDevice.plus QutritDevice.minus 1 n) :
+  Spin.Circuit.optimum Spin.balanced n ≤ e
+Quantum.Spin.Device.recover (T : Spin.Prep Spin.Bit ℂ) (p : Bool) (x : Spin.Bit) (i : Fin 5) :
+  ((Spin.Device.decode.A i) ((Height.amplify QutritDevice.common) ((Spin.Device.load T) x)) =
+      if i = 0 then T.A Spin.balanced x else 0) ∧
+    (Spin.Device.decode.A i) ((Height.amplify (QutritDevice.signed p)) ((Spin.Device.load T) x)) =
+      if i = 1 then Spin.Device.onB T p x else 0
+Quantum.Spin.Play.implement {n : ℕ} {p m e : ℝ} (h : Spin.Play Spin.balanced n p m e) :
+  ∃ f g,
+    Hidden.Ideal QutritDevice.plus QutritDevice.minus Spin.Bit n f g ∧
+      f (Spin.front p + Spin.back m) + g (Spin.front p - Spin.back m) = e
+Quantum.Spin.physical_optimal (n : ℕ) :
+  IsLeast (Physical.risks QutritDevice.plus QutritDevice.minus 1 n) (Spin.Circuit.optimum Spin.balanced n)
+Quantum.Spin.physical_eq (n : ℕ) :
+  Physical.optimum QutritDevice.plus QutritDevice.minus 1 n = Spin.Circuit.optimum Spin.balanced n
+Quantum.Spin.Jump.full_eq (z : ℝ) : Spin.Jump.fullMasses z = Spin.Jump.masses z
+Quantum.Spin.Jump.full_jump :
+  IsGreatest (Spin.Jump.fullMasses 0) 1 ∧
+    (∀ z ∈ Set.Ioo 0 1, IsGreatest (Spin.Jump.fullMasses z) (z / 2)) ∧
+      ¬ContinuousWithinAt (fun z => sSup (Spin.Jump.fullMasses z)) (Set.Icc 0 1) 0
+Quantum.Spin.Gates.columns : Spin.Gates.rot * (Spin.Gates.cnot * Spin.Gates.hz) = Spin.Gates.bell
+Quantum.Spin.Gates.raw :
+  Spin.Gates.ih * (Spin.Gates.rot * (Spin.Gates.cnot * Spin.Gates.hz)) = Spin.Gates.detector 1 ∧
+    Spin.Gates.ih * (Spin.Gates.swap * (Spin.Gates.rot * (Spin.Gates.cnot * Spin.Gates.hz))) = Spin.Gates.detector (-1)
+Quantum.Spin.Device.mark_norm {K : Type} [Fintype K] (x : Height.Ref K QutritDevice.Q) :
+  ‖(Height.amplify Spin.Device.mark) x‖ ^ 2 = ‖x‖ ^ 2
+Quantum.Spin.Device.place_norm {K : Type} [Fintype K] (l : Bool) (x : Height.Ref K Spin.Bit) :
+  ‖(Height.amplify (Spin.Device.place l)) x‖ ^ 2 = ‖x‖ ^ 2
+Quantum.Spin.Device.decode_norm {K : Type} [Fintype K] (x : Height.Ref K Spin.Device.W) :
+  ∑ j, ‖(Height.amplify (Spin.Device.decode.A j)) x‖ ^ 2 = ‖x‖ ^ 2
+Quantum.Spin.Device.reversible {K : Type} (p l : Bool) (x : Height.Ref K QutritDevice.Q) :
+  (Height.amplify (Spin.Device.place l)) (Spin.Device.letters p l x) =
+      (Height.amplify ((QutritDevice.device p).A l)) x ∧
+    ∀ (j : Fin 5),
+      (Height.amplify (Spin.Device.decode.A j))
+          ((Height.amplify (Height.amplify ((QutritDevice.device p).A l))) ((Height.amplify Spin.Device.mark) x)) =
+        if j = if l = true then 0 else 1 then Spin.Device.letters p l x else 0
+Quantum.Spin.Device.with_continuation {K : Type} (p : Bool) (x : Height.Ref K QutritDevice.Q)
+  (f : Bool → Height.Ref K Spin.Bit → ℝ) (hf : ∀ (l : Bool), f l 0 = 0) :
+  ∑ l,
+      ∑ j,
+        f (decide (j ≠ 1))
+          ((Height.amplify (Spin.Device.decode.A j))
+            ((Height.amplify (Height.amplify ((QutritDevice.device p).A l))) ((Height.amplify Spin.Device.mark) x))) =
+    ∑ l, f l (Spin.Device.letters p l x)
+Quantum.Spin.Circuit.gram {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (x y : H) :
+  Spin.Run D n (‖x‖ ^ 2) (‖y‖ ^ 2) (C.error x y) (∑ i ∈ Finset.range n, C.defect x y i)
+Quantum.Spin.Circuit.defect_bound {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (x : H) (hx : ‖x‖ = 1) :
+  Spin.Circuit.optimum D n * (1 + 2 * D.t / D.r * ∑ i ∈ Finset.range n, C.defect x 0 i) ≤ C.error x 0 / 2
+Quantum.Spin.Circuit.accumulated {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (x : H) (hx : ‖x‖ = 1) :
+  1 + D.t / D.r * ∑ i ∈ Finset.range n, (1 - √(1 - C.observed x i ^ 2)) ≤ C.error x 0 / 2 / Spin.Circuit.optimum D n
+Quantum.Spin.Circuit.all_records {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  {C : Spin.Circuit D H n} {x : H} (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D n) {i : ℕ} (hi : i < n)
+  {d : ℝ} (w : C.Watch x 0 i d) : d = 0
+Quantum.Spin.Circuit.symmetry {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (x y : H) (i : ℕ) (hz : C.defect x y i = 0) :
+  Spin.Circuit.AtCall
+    (fun {H G} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G] T u v =>
+      ∀ (l j : Bool), Spin.row D T true l j (u + v) = Spin.row D T false l (!j) (u - v))
+    C x y i
+Quantum.Spin.Circuit.Seen.external {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] {D : Spin.Optics} {n : ℕ} {T : Spin.Prep H G}
+  {L R : Spin.Circuit D (Double G) n} {x y : H} (M : G →ₗᵢ[ℂ] Double K) :
+  (Spin.Circuit.call T L R).Seen x y 0 (Spin.outside T M x y)
+Quantum.Spin.Circuit.Seen.lost {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] {D : Spin.Optics} {n : ℕ} {T : Spin.Prep H G}
+  {L R : Spin.Circuit D (Double G) n} {x y : H} (V : Bool → G →ₗᵢ[ℂ] Double K) :
+  (Spin.Circuit.call T L R).Seen x y 0 (Spin.erased D T V x y)
+Quantum.Spin.Circuit.every_observer {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  {C : Spin.Circuit D H n} {x : H} (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D n) {i : ℕ} (hi : i < n)
+  {d : ℝ} (w : C.Seen x 0 i d) : d = 0
+Quantum.Spin.Circuit.full_penalty {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (x : H) (hx : ‖x‖ = 1) :
+  1 + D.t / D.r * ∑ i ∈ Finset.range n, (1 - √(1 - C.distinguish x i ^ 2)) ≤ C.error x 0 / 2 / Spin.Circuit.optimum D n
+Quantum.Spin.Circuit.near_erased {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  (C : Spin.Circuit Spin.balanced H 2) (x : H) (hx : ‖x‖ = 1) (h : C.error x 0 / 2 ≤ 26017e-6) {d : ℝ}
+  (w : C.Seen x 0 1 d) : 0.4837 < (1 - d) / 2
+Quantum.Spin.Spectral.formula {I J H K : Type} [Fintype I] [Fintype J] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ H] (M : H →ₗᵢ[ℂ] Double K) (x : I → H)
+  (y : J → H) :
+  Spin.Spectral.gain M x y = (∑ i, Spin.Spectral.eigen x y i * Spin.vote M ((Spin.Spectral.modes x y) i)) / 2
+Quantum.Spin.Spectral.helstrom {I J H : Type} [Fintype I] [Fintype J] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [FiniteDimensional ℂ H] (x : I → H) (y : J → H) :
+  IsGreatest {a | ∃ K x_1 x_2 M, a = Spin.Spectral.gain M x y} (Spin.Spectral.distance x y)
+Quantum.Spin.Spectral.classical_register {I J H L : Type} [Fintype I] [Fintype J] [Fintype L] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (x : L → I → H) (y : L → J → H) :
+  IsGreatest {a | ∃ K x_1 x_2 M, a = ∑ l, Spin.Spectral.gain (M l) (x l) (y l)} (Spin.Spectral.displayed x y)
+Quantum.Spin.Spectral.retained_key {I J H L : Type} [Fintype I] [Fintype J] [Fintype L] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (p : L → ℝ) (hp : ∀ (l : L), 0 ≤ p l) (total : ∑ l, p l = 1)
+  (U : L → H ≃ₗᵢ[ℂ] H) (x : I → H) (y : J → H) :
+  (Spin.Spectral.displayed (fun l i => Spin.amp (p l) ((U l) (x i))) fun l j => Spin.amp (p l) ((U l) (y j))) =
+    Spin.Spectral.distance x y
+Quantum.Spin.Raw.gram {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Raw D H n) (x y : H) : Spin.Run D n (‖x‖ ^ 2) (‖y‖ ^ 2) (C.error x y) (∑ i ∈ Finset.range n, C.defect x y i)
+Quantum.Spin.Raw.implements {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (p : Bool) (x : H) : Spin.Raw.wrong p (Spin.Raw.compile C) x = Spin.Circuit.wrong p C x
+Quantum.Spin.Raw.physical_minimum (D : Spin.Optics) (n : ℕ) :
+  (∃ C, (Spin.Raw.compile C).error (Spin.front 1) 0 / 2 = Spin.Circuit.optimum D n) ∧
+    ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (C : Spin.Raw D H n) (x : H),
+      ‖x‖ = 1 → Spin.Circuit.optimum D n ≤ C.error x 0 / 2
+Quantum.Spin.Raw.joint_printout {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H n) (x : H) (hx : ‖x‖ = 1) (e : C.error x 0 / 2 = Spin.Circuit.optimum D n)
+  (w : List (Bool × Bool)) :
+  Spin.Raw.likelihood true (Spin.Raw.compile C) x w = Spin.Raw.likelihood false (Spin.Raw.compile C) x w
+Quantum.Spin.Raw.order {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] (D : Spin.Optics) (T : Spin.Prep H G) (x y : H) :
+  Spin.Raw.external T x y ≤ Spin.Raw.missing D T x y ∧ Spin.Raw.missing D T x y ≤ Spin.Raw.full D T x y
+Quantum.Spin.Raw.trace_penalty {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Raw D H n) (x : H) (hx : ‖x‖ = 1) (a : Spin.Raw.Access) (d : ℕ → ℝ)
+  (h : ∀ i < n, Spin.Raw.Trace a C x 0 i (d i)) :
+  1 + D.t / D.r * ∑ i ∈ Finset.range n, (1 - √(1 - d i ^ 2)) ≤ C.error x 0 / 2 / Spin.Circuit.optimum D n
+Quantum.Spin.Raw.all_readings {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Raw D H n) (fin : C.FiniteRef) (a : Spin.Raw.Access) (x : H) (hx : ‖x‖ = 1) :
+  ∃ d,
+    (∀ i < n, Spin.Raw.Trace a C x 0 i (d i)) ∧
+      1 + D.t / D.r * ∑ i ∈ Finset.range n, (1 - √(1 - d i ^ 2)) ≤ C.error x 0 / 2 / Spin.Circuit.optimum D n ∧
+        (C.error x 0 / 2 = Spin.Circuit.optimum D n → ∀ i < n, d i = 0)
+Quantum.Spin.Raw.trace_zero {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  {a : Spin.Raw.Access} {C : Spin.Raw D H n} {i : ℕ} {d : ℝ} {x : H} (hx : ‖x‖ = 1)
+  (he : C.error x 0 / 2 = Spin.Circuit.optimum D n) (hi : i < n) (h : Spin.Raw.Trace a C x 0 i d) : d = 0
+Quantum.Spin.Ports.matrix {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] (T : Spin.Ports.Probe H G) (p l j coin : Bool) (x : H) :
+  Spin.Ports.output T p l j coin x =
+    WithLp.fst (Spin.row Spin.balanced (Spin.Ports.reduce T) p l j x) +
+      Spin.sgn coin (Spin.sgn (!l) (WithLp.snd (Spin.row Spin.balanced (Spin.Ports.reduce T) p l j x)))
+Quantum.Spin.Ports.average {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] {n : ℕ} (T : Spin.Ports.Probe H G) (C : Spin.Raw Spin.balanced G n) (p l j : Bool) (x : H) :
+  (Spin.Raw.wrong p C (Spin.Ports.output T p l j true x) + Spin.Raw.wrong p C (Spin.Ports.output T p l j false x)) / 2 =
+    Spin.Raw.wrong p (Spin.Ports.inert C) (Spin.row Spin.balanced (Spin.Ports.reduce T) p l j x)
+Quantum.Spin.Ports.equivalence {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ} (f : Bool → H → ℝ) :
+  Spin.Ports.Experiment H n f ↔ ∃ C, ∀ (p : Bool) (x : H), f p x = Spin.Raw.wrong p C x
+Quantum.Spin.Ports.optimum (n : ℕ) :
+  (∃ f,
+      Spin.Ports.Experiment Spin.Bit n f ∧
+        (f true (Spin.front 1) + f false (Spin.front 1)) / 2 = Spin.Circuit.optimum Spin.balanced n) ∧
+    ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (f : Bool → H → ℝ),
+      Spin.Ports.Experiment H n f →
+        ∀ (x : H), ‖x‖ = 1 → Spin.Circuit.optimum Spin.balanced n ≤ (f true x + f false x) / 2
+Quantum.Spin.Ports.Plan.complete {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ} {f : Bool → H → ℝ}
+  (h : Spin.Ports.Experiment H n f) : ∃ C, ∀ (p : Bool) (x : H), f p x = Spin.Ports.Plan.wrong p C x
+Quantum.Spin.Ports.Plan.correct {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
+  (C : Spin.Ports.Plan H n) (p : Bool) (x : H) : Spin.Ports.Plan.wrong p C x = Spin.Raw.wrong p C.transfer x
+Quantum.Spin.Ports.outside_eq {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] (T : Spin.Ports.Probe H G)
+  (M : G →ₗᵢ[ℂ] Double K) (x y : H) :
+  Spin.Ports.signal (Spin.Ports.inspect T fun x x_1 => M) x y =
+    Spin.bias M (T.c x) (T.c y) + Spin.bias M (T.b x) (T.b y) + Spin.bias M (T.a x) (T.a y) +
+      Spin.bias M (T.s x) (T.s y)
+Quantum.Spin.Ports.Observed.transfer {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
+  {f : Bool → H → ℝ} {g : ℕ → Bool → H → ℝ} (h : Spin.Ports.Observed H n f g) :
+  ∃ C, (∀ (p : Bool) (x : H), f p x = Spin.Raw.wrong p C x) ∧ ∀ i < n, Spin.Ports.Reading C i (g i)
+Quantum.Spin.Ports.Observed.penalty {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ} {f : Bool → H → ℝ}
+  {g : ℕ → Bool → H → ℝ} (h : Spin.Ports.Observed H n f g) (x : H) (hx : ‖x‖ = 1) :
+  1 + ∑ i ∈ Finset.range n, (1 - √(1 - Spin.Ports.signal (g i) x 0 ^ 2)) ≤
+    (f true x + f false x) / 2 / Spin.Circuit.optimum Spin.balanced n
+Quantum.Spin.Ports.Observed.zero {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n i : ℕ} {f : Bool → H → ℝ}
+  {g : ℕ → Bool → H → ℝ} (h : Spin.Ports.Observed H n f g) (x : H) (hx : ‖x‖ = 1)
+  (opt : (f true x + f false x) / 2 = Spin.Circuit.optimum Spin.balanced n) (hi : i < n) : g i true x = g i false x
+Quantum.Spin.Circuit.loss_lower {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] {D : Spin.Optics} {n : ℕ} {T : Spin.Prep H G} {x y : H} (hz : T.loss x y = 0)
+  (V : Bool → Spin.Circuit D G n) : (Spin.sheet D n).q * (‖x‖ ^ 2 + ‖y‖ ^ 2) ≤ Spin.Circuit.afterLoss T x y V
+Quantum.Spin.Circuit.restart {D : Spin.Optics} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n i : ℕ}
+  (C : Spin.Circuit D H n) (x : H) (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D n) (hi : i < n) :
+  IsLeast {p | ∃ e, C.Recovery x 0 i e ∧ p = e / 2} (Spin.Circuit.optimum D (n - (i + 1)))
+Quantum.Spin.Circuit.last_sign {D : Spin.Optics} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
+  (C : Spin.Circuit D H (n + 1)) (x : H) (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D (n + 1)) :
+  IsLeast {p | ∃ e, C.Recovery x 0 n e ∧ p = e / 2} (1 / 2)
+Quantum.Spin.Circuit.Last.swap {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  {C : Spin.Circuit D H n} {x y : H} {a b : ℝ} (h : C.Last x y a b) (z : C.defect x y (n - 1) = 0) :
+  a + b = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)
+Quantum.Spin.Circuit.Last.achieve {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H (n + 1)) (x y : H) : ∃ b, C.Last x y (C.error x y) b
+Quantum.Spin.Circuit.Last.better {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  {C : Spin.Circuit D H n} {x y : H} {a b : ℝ} (h : C.Last x y a b) : ∃ C', C'.error x y ≤ a
+Quantum.Spin.Circuit.sign_noise {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Circuit D H (n + 1)) (x : H) (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D (n + 1)) {p : ℝ}
+  (hp : p ∈ Set.Icc 0 (1 / 2)) : IsLeast (C.noisy x p) (p + (1 - 2 * p) * Spin.Circuit.optimum D (n + 1))
+Quantum.Spin.Raw.Recover.bound {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n i : ℕ}
+  {C : Spin.Raw D H n} {x y : H} {e : ℝ} (g : C.Recover x y i e) (h : C.defect x y i = 0) :
+  (Spin.sheet D (n - (i + 1))).q * (‖x‖ ^ 2 + ‖y‖ ^ 2) ≤ e
+Quantum.Spin.Raw.restart {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n i : ℕ}
+  (C : Spin.Raw D H n) (x : H) (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D n) (hi : i < n) :
+  IsLeast {p | ∃ e, C.Recover x 0 i e ∧ p = e / 2} (Spin.Circuit.optimum D (n - (i + 1)))
+Quantum.Spin.Raw.Decodes.swap {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  {C V : Spin.Raw D H n} (k : C.Decodes V) (x y : H) (z : C.defect x y (n - 1) = 0) :
+  V.error x y + V.reverseLast.error x y = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)
+Quantum.Spin.Raw.sign_noise {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {D : Spin.Optics} {n : ℕ}
+  (C : Spin.Raw D H (n + 1)) (x : H) (hx : ‖x‖ = 1) (he : C.error x 0 / 2 = Spin.Circuit.optimum D (n + 1)) {p : ℝ}
+  (hp : p ∈ Set.Icc 0 (1 / 2)) : IsLeast (C.noisy x p) (p + (1 - 2 * p) * Spin.Circuit.optimum D (n + 1))
+Quantum.Spin.Ports.Plan.restart {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n i : ℕ}
+  (C : Spin.Ports.Plan H n) (x : H) (hx : ‖x‖ = 1) (hi : i < n)
+  (best : C.error x = Spin.Circuit.optimum Spin.balanced n) :
+  IsLeast (C.recoveries x i) (Spin.Circuit.optimum Spin.balanced (n - (i + 1)))
+Quantum.Spin.Ports.Plan.sign_noise {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
+  (C : Spin.Ports.Plan H (n + 1)) (x : H) (hx : ‖x‖ = 1) (best : C.error x = Spin.Circuit.optimum Spin.balanced (n + 1))
+  {p : ℝ} (hp : p ∈ Set.Icc 0 (1 / 2)) :
+  IsLeast (C.noisy x p) (p + (1 - 2 * p) * Spin.Circuit.optimum Spin.balanced (n + 1))
+Quantum.Spin.two_lower : 26003229e-9 ≤ Spin.Circuit.optimum Spin.balanced 2
+Quantum.Spin.two_upper : Spin.Circuit.optimum Spin.balanced 2 < 26003230e-9
+Quantum.Spin.near {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (C : Spin.Circuit Spin.balanced H 2) (x : H)
+  (hx : ‖x‖ = 1) (h : C.error x 0 / 2 ≤ 26017e-6) {d : ℝ} (w : C.Watch x 0 1 d) : (1 + d) / 2 < 0.5163
+Quantum.Spin.reduce_two {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] (T : Spin.Prep H G)
+  (A : Spin.Circuit Spin.balanced (Double G) 1) (U : Spin.Prep (Double G) K)
+  (L R : Spin.Circuit Spin.balanced (Double K) 0) (x : H) (hx : ‖x‖ = 1) {d : ℝ}
+  (w : Spin.BackupTest U (T.B Spin.balanced x 0) (T.B Spin.balanced 0 x) d) :
+  ∃ P, P.ok ∧ d ≤ P.early ∧ P.intact ≤ (Spin.Circuit.call T A (Spin.Circuit.call U L R)).error x 0 / 2
+Quantum.Spin.attain_two (P : Spin.Point) (ok : P.ok) :
+  ∃ T A U L R,
+    P.early = Spin.outside U Spin.Xbasis (T.B Spin.balanced (Spin.front 1) 0) (T.B Spin.balanced 0 (Spin.front 1)) ∧
+      (Spin.Circuit.call T A (Spin.Circuit.call U L R)).error (Spin.front 1) 0 / 2 = P.intact
+Quantum.Spin.frontier (d p : ℝ) : Spin.Feasible d p ↔ ∃ P, P.ok ∧ d ≤ P.early ∧ P.intact ≤ p
+Quantum.Spin.Weighted.reduction (D : Spin.Optics) {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] (T : Spin.Prep H G)
+  (A : Spin.Circuit D (Double G) 1) (U : Spin.Prep (Double G) K) (L R : Spin.Circuit D (Double K) 0) (x : H)
+  (hx : ‖x‖ = 1) {d : ℝ} (w : Spin.BackupTest U (T.B D x 0) (T.B D 0 x) d) :
+  ∃ P,
+    Spin.Weighted.valid D P ∧
+      d ≤ P.early ∧ (1 - Spin.Weighted.score D P) / 2 ≤ (Spin.Circuit.call T A (Spin.Circuit.call U L R)).error x 0 / 2
+Quantum.Spin.Weighted.attain (D : Spin.Optics) (P : Spin.Point) (ok : Spin.Weighted.valid D P) :
+  ∃ T A U L R,
+    P.early = Spin.outside U Spin.Xbasis (T.B D (Spin.front 1) 0) (T.B D 0 (Spin.front 1)) ∧
+      (Spin.Circuit.call T A (Spin.Circuit.call U L R)).error (Spin.front 1) 0 / 2 = (1 - Spin.Weighted.score D P) / 2
+Quantum.Spin.Weighted.frontier (D : Spin.Optics) (d p : ℝ) :
+  Spin.Weighted.Accessible D d p ↔ ∃ P, Spin.Weighted.valid D P ∧ d ≤ P.early ∧ (1 - Spin.Weighted.score D P) / 2 ≤ p
+Quantum.Spin.Weighted.recovery (D : Spin.Optics) (d p : ℝ) : Spin.Weighted.Erased D d p ↔ Spin.Weighted.Accessible D d p
+Quantum.Spin.Weighted.simultaneous (D : Spin.Optics) (P : Spin.Point) (h : Spin.Weighted.valid D P) :
+  ∃ T L R,
+    have x := Spin.front (1 - Spin.Weighted.z D P);
+    have y := Spin.back (D.t * Spin.Weighted.z D P);
+    Spin.bias Spin.Xbasis (T.c x) (T.c y) + Spin.bias Spin.Xbasis (T.b x) (T.b y) +
+          Spin.bias Spin.Xbasis (T.a x) (T.a y) =
+        P.early ∧
+      (∀ (j : Bool),
+          both (Spin.amp D.r (Spin.Written.select j (T.c x))) (Spin.Written.select j (T.a x)) =
+              Spin.Weighted.leftX D P ∧
+            both (Spin.amp D.r (Spin.Written.select j (T.c y))) (Spin.Written.select j (T.a y)) =
+                Spin.Weighted.leftY D P j ∧
+              both (Spin.Written.select j (T.b x)) (Spin.amp D.t (Spin.Written.select j (T.c y))) =
+                  Spin.Weighted.rightX D P j ∧
+                both (Spin.Written.select j (T.b y)) (Spin.amp D.t (Spin.Written.select j (T.c x))) =
+                  Spin.Weighted.rightY D P j) ∧
+        ∑ j, Spin.Weighted.recordBias D P j (L j) (R j) = Spin.Weighted.finish D P
+Quantum.Spin.Weighted.endpoint (D : Spin.Optics) (P : Spin.Point) (ok : Spin.Weighted.valid D P) : P.early ≤ √D.t
+Quantum.Spin.Weighted.full_backup (D : Spin.Optics) : ∃ P, Spin.Weighted.valid D P ∧ P.early = √D.t
+Quantum.Spin.Weighted.maximum (D : Spin.Optics) {d : ℝ} (hd : d ≤ √D.t) :
+  ∃ P,
+    Spin.Weighted.valid D P ∧
+      d ≤ P.early ∧
+        ∀ (Q : Spin.Point), Spin.Weighted.valid D Q → d ≤ Q.early → Spin.Weighted.score D Q ≤ Spin.Weighted.score D P
+Quantum.Spin.Weighted.optimum (D : Spin.Optics) {d : ℝ} (hd : d ≤ √D.t) :
+  ∃ P,
+    Spin.Weighted.valid D P ∧
+      d ≤ P.early ∧
+        (∀ (Q : Spin.Point),
+            Spin.Weighted.valid D Q → d ≤ Q.early → Spin.Weighted.score D Q ≤ Spin.Weighted.score D P) ∧
+          IsLeast {p | Spin.Weighted.Accessible D d p} ((1 - Spin.Weighted.score D P) / 2) ∧
+            IsLeast {p | Spin.Weighted.Erased D d p} ((1 - Spin.Weighted.score D P) / 2)
+Quantum.Spin.Weighted.certificate_bound (D : Spin.Optics) {u v μ M : ℝ} (h : Spin.Weighted.Certificate D u v μ M)
+  {P : Spin.Point} (ok : Spin.Weighted.valid D P) {d : ℝ} (hd : d ≤ P.early) : Spin.Weighted.score D P + μ * d ≤ M
+Quantum.Spin.Weighted.figure_two (d p : ℝ) : Spin.Weighted.Accessible Spin.balanced d p ↔ Spin.Feasible d p
+Quantum.Spin.Written.simultaneous (P : Spin.Point) (h : P.ok) :
+  ∃ T L R,
+    have x := Spin.front (1 - P.z);
+    have y := Spin.back (P.z / 2);
+    Spin.bias Spin.Xbasis (T.c x) (T.c y) + Spin.bias Spin.Xbasis (T.b x) (T.b y) +
+          Spin.bias Spin.Xbasis (T.a x) (T.a y) =
+        P.early ∧
+      (∀ (j : Bool),
+          both (Spin.amp (1 / 2) (Spin.Written.select j (T.c x))) (Spin.Written.select j (T.a x)) =
+              Spin.Written.leftX P ∧
+            both (Spin.amp (1 / 2) (Spin.Written.select j (T.c y))) (Spin.Written.select j (T.a y)) =
+                Spin.Written.leftY P j ∧
+              both (Spin.Written.select j (T.b x)) (Spin.amp (1 / 2) (Spin.Written.select j (T.c y))) =
+                  Spin.Written.rightX P j ∧
+                both (Spin.Written.select j (T.b y)) (Spin.amp (1 / 2) (Spin.Written.select j (T.c x))) =
+                  Spin.Written.rightY P j) ∧
+        ∑ j, Spin.Written.score P j (L j) (R j) = Spin.finish P
+Quantum.Spin.eighty_percent :
+  (∀ (p : ℝ), Spin.Feasible 0.6 p → 3448450429e-11 ≤ p) ∧ ∃ p, Spin.Feasible 0.6 p ∧ p < 3448450440e-11
+Quantum.Spin.one_in_nine :
+  (∀ (d p : ℝ), Spin.Feasible d p → 5227675144838e-14 < Spin.average d p) ∧
+    ∃ d p,
+      Spin.Feasible d p ∧
+        Spin.average d p < 5227675144840e-14 ∧
+          p ∈ Set.Ioo 371840356188e-13 371840356189e-13 ∧ (1 - d) / 2 ∈ Set.Ioo 0.1730184780848 0.1730184780850
+Quantum.Spin.intactMean : Spin.average 0 (Spin.Circuit.optimum Spin.balanced 2) ∈ Set.Ioo 7866953e-8 7866954e-8
+Quantum.Spin.unannounced {S : Set ℝ} {p e : ℝ} (best : IsLeast S e) (hp : p ∈ Set.Icc 0 (1 / 2)) :
+  IsLeast ((fun a => (1 - p) * a + p * (1 - a)) '' S) (p + (1 - 2 * p) * e)
+Quantum.Spin.calibrated {p q a b : ℝ} (hp : p ∈ Set.Icc 0 1) (hq : q ∈ Set.Icc 0 1)
+  (intact : Spin.Circuit.optimum Spin.balanced 2 ≤ a) (erased : 0.4837 ≤ b) (bad : (8 * a + b) / 9 - 5e-3 ≤ p)
+  (good : q ≤ 522767514485e-13 + 5e-3) : Trials.pass 14000 880 p < 16e-6 ∧ 0.9976 < Trials.pass 14000 880 q
+Quantum.Spin.trials {p q : ℝ} (hp : p ∈ Set.Icc 0 1) (hq : q ∈ Set.Icc 0 1) (bad : 718e-4 ≤ p) (good : q ≤ 5728e-5) :
+  Trials.pass 14000 880 p < 16e-6 ∧ 0.9976 < Trials.pass 14000 880 q
+Quantum.Spin.Record.measurement {I H G : Type} [Fintype I] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℂ G] (M : Individual.Channel I H G) (x y : H) (u : I → ℝ)
+  (hu : ∀ (i : I), 0 ≤ u i) (eq : ‖x‖ ^ 2 + ‖y‖ ^ 2 + ∑ i, u i = 1) (common : ‖y‖ ^ 2 ≤ ∑ i, u i)
+  (orth : RCLike.re (inner ℂ x y) = 0) :
+  Spin.Record.Law I (fun i => u i + ‖(M.A i) (x + y)‖ ^ 2) fun i => u i + ‖(M.A i) (x - y)‖ ^ 2
+Quantum.Spin.Record.abstain {p q e : ℝ} {n : ℕ} (h : Spin.Record.Tree Spin.Record.root n p q e) :
+  Spin.Record.root p q ≤ 3 ^ n * e
+Quantum.Spin.Record.classical_floor {e : ℝ} {n : ℕ} (h : Spin.Record.Tree min n 1 1 e) : 1 / 9 ^ n / 4 ≤ e / 2
+Quantum.Spin.Record.two_classical {e : ℝ} (h : Spin.Record.Tree min 2 1 1 e) : 4289e-5 ≤ e / 2
+Quantum.Spin.ParallelTwo.floors {G H : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] (x : Height.Ref Spin.ParallelTwo.Word G) (hx : ‖x‖ = 1)
+  (M : Spin.ParallelTwo.Out → Height.Ref Spin.ParallelTwo.Word G →ₗᵢ[ℂ] Double H) :
+  4356e-5 ≤ Spin.ParallelTwo.error (1 / 2) x M ∧ 3945e-5 ≤ Spin.ParallelTwo.error 0.48 x M
+Quantum.Spin.erased_bias {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] (D : Spin.Optics) (T : Spin.Prep H G)
+  (V : Bool → G →ₗᵢ[ℂ] Double K) (x y : H) :
+  Spin.erased D T V x y =
+    D.r * Spin.bias (V true) (T.c x) (T.c y) + D.t * Spin.bias (V false) (T.c x) (T.c y) +
+        Spin.bias (V false) (T.b x) (T.b y) +
+      Spin.bias (V true) (T.a x) (T.a y)
+Quantum.Spin.no_letter_needed {H G K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] (D : Spin.Optics) (T : Spin.Prep H G)
+  (M : G →ₗᵢ[ℂ] Double K) (x y : H) : Spin.erased D T (fun x => M) x y = Spin.outside T M x y
+Quantum.Spin.erasure_frontier (d p : ℝ) : Spin.Recoverable d p ↔ Spin.Feasible d p
+Quantum.Spin.announced_one_in_nine :
+  (∀ (d p : ℝ), Spin.Recoverable d p → 5227675144838e-14 < Spin.average d p) ∧
+    ∃ d p,
+      Spin.Recoverable d p ∧
+        Spin.average d p < 5227675144840e-14 ∧
+          p ∈ Set.Ioo 371840356188e-13 371840356189e-13 ∧ (1 - d) / 2 ∈ Set.Ioo 0.1730184780848 0.1730184780850
+Quantum.Spin.Endpoint.forced {P : Spin.Point} (ok : P.ok) (high : √(1 / 2) ≤ P.early) :
+  P.c = 2 * P.u ∧ P.b = 2 * P.v ∧ P.a = 2 * P.w ∧ P.z = 1 / 2
+Quantum.Spin.Endpoint.witness :
+  Spin.Endpoint.point.ok ∧ Spin.Endpoint.point.early = √(1 / 2) ∧ Spin.Endpoint.point.good = √2 * (31 / 48)
+Quantum.Spin.Endpoint.best : IsLeast {p | Spin.Feasible (√(1 / 2)) p} ((1 - √2 * (31 / 48)) / 2)
+Quantum.Spin.Angles.laboratory :
+  Spin.Play Spin.balanced 2 1 0 (2 * Spin.Angles.err 56 37) ∧
+    Spin.Angles.err 56 37 ∈ Set.Ioo 260169579e-10 260169580e-10 ∧ Spin.Angles.early 56 ∈ Set.Ioo 0.82780899 0.82780900
+Quantum.Spin.Angles.optimized :
+  Spin.Play Spin.balanced 2 1 0 (2 * Spin.Angles.err 56.0111 36.7192) ∧ Spin.Angles.err 56.0111 36.7192 < 26003230e-9
+Quantum.Spin.Plot.sound {T : Spin.Plot.Witness} (h : Spin.Plot.Valid T) : Spin.Plot.Checked T
+Quantum.Spin.Plot.feasible_mix {t d e a b : ℝ} (ht : t ∈ Set.Icc 0 1) (A : Spin.Feasible d e) (B : Spin.Feasible a b) :
+  Spin.Feasible (Spin.Plot.mix t d a) (Spin.Plot.mix t e b)
+Quantum.Spin.Plot.endpoint :
+  Spin.Feasible (↑Spin.Plot.w78.nextD) (↑Spin.Plot.w78.nextE + ↑Spin.Plot.eps) ∧
+    ∀ (p : ℝ), Spin.Feasible (↑Spin.Plot.w78.nextD) p → ↑Spin.Plot.w78.nextE - 1 / 10000000 ≤ p
+Quantum.Spin.Plot.curve :
+  Spin.Plot.samples.length = 79 ∧ ∀ T ∈ Spin.Plot.samples, Spin.Plot.Checked T ∧ Spin.Plot.Segment T
+Quantum.Spin.Plot.interpolation {T : Spin.Plot.Witness} (h : T ∈ Spin.Plot.samples) {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
+  have d := Spin.Plot.mix t ↑T.d ↑T.nextD;
+  have e := Spin.Plot.mix t ↑T.e ↑T.nextE;
+  |100 * (sInf {p | Spin.Feasible d p} - e)| ≤ 11e-3
+Quantum.Spin.Run.integrate {D : Spin.Optics} {n : ℕ} {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  {S : Set Ω} {x y c a : Ω → ℝ} (hx : MeasureTheory.Integrable x μ) (hy : MeasureTheory.Integrable y μ)
+  (hc : MeasureTheory.Integrable c μ) (ha : MeasureTheory.Integrable a μ) (good : ∀ᵐ (i : Ω) ∂μ, i ∈ S)
+  (ne : S.Nonempty) (step : ∀ i ∈ S, Spin.Run D n (x i) (y i) (c i) (a i)) :
+  Spin.Run D n (∫ (i : Ω), x i ∂μ) (∫ (i : Ω), y i ∂μ) (∫ (i : Ω), c i ∂μ) (∫ (i : Ω), a i ∂μ)
+Quantum.Spin.Cone.integrate {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {S : Set Ω} {x y c a : Ω → ℝ}
+  (hx : MeasureTheory.Integrable x μ) (hy : MeasureTheory.Integrable y μ) (hc : MeasureTheory.Integrable c μ)
+  (ha : MeasureTheory.Integrable a μ) (good : ∀ᵐ (i : Ω) ∂μ, i ∈ S) (ne : S.Nonempty)
+  (step : ∀ i ∈ S, Spin.Cone (x i + y i - a i) (a i) (c i)) :
+  Spin.Cone (∫ (i : Ω), x i ∂μ + ∫ (i : Ω), y i ∂μ - ∫ (i : Ω), a i ∂μ) (∫ (i : Ω), a i ∂μ) (∫ (i : Ω), c i ∂μ)
+Quantum.Spin.Raw.Measured.gram {D : Spin.Optics} {a : Spin.Raw.Access} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {x y : H} {e : ℝ} {n : ℕ} {u d : ℕ → ℝ} (h : Spin.Raw.Measured D a n x y e u d) :
+  Spin.Run D n (‖x‖ ^ 2) (‖y‖ ^ 2) e (∑ i ∈ Finset.range n, u i)
+Quantum.Spin.Raw.Measured.cone {D : Spin.Optics} {a : Spin.Raw.Access} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {x y : H} {e : ℝ} {n : ℕ} {u d : ℕ → ℝ} (h : Spin.Raw.Measured D a n x y e u d) {i : ℕ}
+  (hi : i < n) : Spin.Cone (‖x‖ ^ 2 + ‖y‖ ^ 2 - u i) (u i) (d i)
+Quantum.Spin.Raw.Measured.penalty {D : Spin.Optics} {a : Spin.Raw.Access} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {x : H} {e : ℝ} {n : ℕ} {u d : ℕ → ℝ} (h : Spin.Raw.Measured D a n x 0 e u d) (hx : ‖x‖ = 1) :
+  1 + D.t / D.r * ∑ i ∈ Finset.range n, (1 - √(1 - d i ^ 2)) ≤ e / 2 / Spin.Circuit.optimum D n
+Quantum.Spin.Raw.Measured.zero {D : Spin.Optics} {a : Spin.Raw.Access} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {x : H} {e : ℝ} {n : ℕ} {u d : ℕ → ℝ} (h : Spin.Raw.Measured D a n x 0 e u d) (hx : ‖x‖ = 1)
+  (he : e / 2 = Spin.Circuit.optimum D n) {i : ℕ} (hi : i < n) : d i = 0
+Quantum.Spin.RecordSpace.Density.keep {Ω H G : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (T : Spin.RecordSpace.Density μ H G) : H →ₗᵢ[ℂ] ↥(MeasureTheory.Lp G 2 μ)
+Quantum.Spin.RecordSpace.Density.recover {Ω H G : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (T : Spin.RecordSpace.Density μ H G) (x : H) : ↑↑(T.keep x) =ᵐ[μ] fun z => (T.A z) x
+Quantum.Spin.RecordSpace.Density.event {Ω H G : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (T : Spin.RecordSpace.Density μ H G) (x : H) {S : Set Ω} (hS : MeasurableSet S) :
+  ∫ (z : Ω) in S, ‖↑↑(T.keep x) z‖ ^ 2 ∂μ = ∫ (z : Ω) in S, ‖(T.A z) x‖ ^ 2 ∂μ
+Quantum.Spin.RecordSpace.Density.overlap {Ω H G : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (T : Spin.RecordSpace.Density μ H G) (x y : H) : ∫ (z : Ω), inner ℂ ((T.A z) x) ((T.A z) y) ∂μ = inner ℂ x y
+Quantum.Spin.Record.dephasing_branch {e : ℝ} {n : ℕ} {r E : ℝ} (hr : 0 ≤ r) (h : Spin.Record.Tree min n 1 1 e)
+  (branch : (2 * r) ^ (n - 1) * (e / 2) ≤ E) : (2 * r) ^ (n - 1) * (1 / 9 ^ n / 4) ≤ E
+Quantum.Spin.Record.symmetric_pair :
+  Capacity.quantumCapacity (Individual.Examples.kernel (Individual.Examples.symmetricMemory 1)) = 0 ∧
+    ∃ f L,
+      (∀ (n : ℕ), f n ∈ FixedSymmetric.risks QutritDevice.plus QutritDevice.minus 1 n) ∧
+        0 < L ∧ Rate f 2 L ∧ Rate (Physical.optimum QutritDevice.plus QutritDevice.minus 2) 2 L
+Quantum.Spin.Phase.decomposition {f : Spin.Bit → ℝ} (h : Spin.Phase.Quadratic f) (r : ℝ) (x : Spin.Bit) :
+  Spin.Phase.noise r f x = (1 - 2 * r) * f x + 2 * r * Spin.Phase.classical f x
+Quantum.Spin.Phase.law {I G : Type} [Fintype I] [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (T : Spin.Prep Spin.Bit G) (A B : Individual.Channel I (Double G) Spin.Bit) (x : Spin.Bit) (hx : ‖x‖ = 1) :
+  Spin.Record.Law (I × Bool) (Spin.Phase.prob T A B true x) (Spin.Phase.prob T A B false x)
+Quantum.Spin.Phase.Test.branch {r : ℝ} {n : ℕ} {f : Bool → Spin.Bit → ℝ} (t : Spin.Phase.Test r n f)
+  (hr : r ∈ Set.Icc 0 (1 / 2)) (x : Spin.Bit) (hx : ‖x‖ = 1) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  ∃ e, Spin.Record.Tree min n a b e ∧ (2 * r) ^ (n - 1) * e ≤ a * f true x + b * f false x
+Quantum.Spin.Phase.Test.floor {r : ℝ} {n : ℕ} {f : Bool → Spin.Bit → ℝ} (t : Spin.Phase.Test r n f)
+  (hr : r ∈ Set.Icc 0 (1 / 2)) (x : Spin.Bit) (hx : ‖x‖ = 1) :
+  (2 * r) ^ (n - 1) * (1 / 9 ^ n / 4) ≤ (f true x + f false x) / 2
+Quantum.Spin.Phase.reset_simulation (p : ℝ) (f : Spin.Bit → ℝ) (h : f 0 = 0) (x : Spin.Bit) :
+  (Spin.Phase.reset.A true) (Spin.Phase.embed x) = x ∧
+    (Spin.Phase.reset.A false) (Spin.Phase.embed x) = 0 ∧
+      Spin.Phase.padded p f (Spin.Phase.embed x) = Spin.Phase.noise p f x
+Quantum.Spin.Phase.almost_one {ε : ℝ} (he : 0 < ε) : ∃ p ∈ Set.Ioo 0 (1 / 2), 1 - ε < Spin.Phase.rate p
+Quantum.Spin.Phase.repeatTest (r : ℝ) (n : ℕ) (seen : Bool) :
+  Spin.Phase.Test r (n + 1) fun p x => Spin.Phase.cost seen (n + 1) p * ‖x‖ ^ 2
+Quantum.Spin.Phase.exponential {r : ℝ} (hr : r ∈ Set.Icc 0 (1 / 2)) (n : ℕ) :
+  (2 * r) ^ n * (1 / 9 ^ (n + 1) / 4) ≤ sInf (Spin.Phase.risks r (n + 1)) ∧
+    sInf (Spin.Phase.risks r (n + 1)) ≤ (1 / 3) ^ (n + 1) / 2
+Quantum.Spin.Coding.classical_bound {A B : Type} [Fintype A] [Fintype B] {P : Capacity.Kernel A B}
+  {Q : Capacity.Kernel B A} (hp : Capacity.channel P) (hq : Capacity.channel Q) (ha : 0 < Fintype.card A) :
+  Capacity.fidelity (Capacity.compose (Capacity.compose P (Spin.Coding.erase B)) Q) ≤ 1 / ↑(Fintype.card A)
+Quantum.Spin.Coding.total_score {n d : ℕ} {P : Capacity.Kernel (Fin d) (Spin.Coding.W n)}
+  {Q : Capacity.Kernel (Spin.Coding.W n) (Fin d)} (a : Capacity.channel P) (b : Capacity.channel Q) (hd : 1 ≤ d) :
+  ∑ e, Spin.Coding.score P Q e ≤ 2 ^ n / ↑d
+Quantum.Spin.Coding.concentration {p δ : ℝ} (hp : p ∈ Set.Ioo 0 1) (hd : 0 < δ) {n : ℕ} (hn : 0 < n) :
+  1 - Spin.Coding.tail p δ n ≤ ∑ e ∈ Spin.Coding.typical p δ n, Spin.Coding.mass p n e
+Quantum.Spin.Coding.code_upper {p δ : ℝ} (hp : p ∈ Set.Ioo 0 1) (hd : 0 < δ) {n d : ℕ} (hn : 0 < n) {f : ℝ}
+  (c : Capacity.Code (Spin.Coding.shifted p) n d f) (r : (Spin.Coding.limit p + 2 * δ) * ↑n ≤ Real.log ↑d) :
+  f ≤ Spin.Coding.tail p δ n + Real.exp (-↑n * δ)
+Quantum.Spin.Coding.upper {p : ℝ} (hp : p ∈ Set.Ioo 0 1) {r : ℝ} (h : Capacity.Achievable (Spin.Coding.shifted p) r) :
+  r ≤ Spin.Coding.limit p
+Quantum.Spin.Coding.performance {n d : ℕ} (hd : 0 < d) (C : Spin.Coding.Book n d) (S : Finset (Spin.Coding.W n))
+  {e : Spin.Coding.W n} (he : e ∈ S) :
+  1 - 2 * Spin.Coding.loss S C e ≤ Spin.Coding.score (Spin.Coding.enc C) (Spin.Coding.dec hd C S) e
+Quantum.Spin.Coding.good_book {n d : ℕ} {p : ℝ} (hp : p ∈ Set.Ioo 0 1) (hd : 0 < d) (S : Finset (Spin.Coding.W n)) :
+  ∃ C, Spin.Coding.weightLoss p S C ≤ ↑d * ↑S.card / 2 ^ n
+Quantum.Spin.Coding.finite_code {n d : ℕ} {p δ : ℝ} (hp : p ∈ Set.Ioo 0 1) (hd : 0 < d) (hδ : 0 < δ) (hn : 0 < n) :
+  ∃ f,
+    Capacity.Code (Spin.Coding.shifted p) n d f ∧
+      1 - Spin.Coding.tail p δ n - 2 * (↑d * ↑(Spin.Coding.typical p δ n).card / 2 ^ n) ≤ f ∧ f ≤ 1
+Quantum.Spin.Coding.achieve {p r : ℝ} (hp : p ∈ Set.Ioo 0 1) (hr : 0 < r) (hl : r < Spin.Coding.limit p) :
+  Capacity.Achievable (Spin.Coding.shifted p) r
+Quantum.Spin.Coding.phase_capacity {p : ℝ} (hp : p ∈ Set.Ioo 0 1) :
+  Capacity.quantumCapacity (Spin.Coding.phase p) / Real.log 2 = Spin.Phase.rate p
+Quantum.Spin.Coding.phase_channel {p : ℝ} (hp : p ∈ Set.Ioo 0 1) : Capacity.channel (Spin.Coding.phase p)
+Quantum.Spin.Coding.reset_matrix :
+  Spin.Coding.discard =
+    Capacity.kraus fun i x j => (Spin.Phase.coeff x) ((Spin.Phase.reset.A j) (Spin.Coding.threeKet i))
+Quantum.Spin.Coding.simulate (p : ℝ) :
+  Spin.Coding.Sim (Spin.Coding.padded p) (Spin.Coding.phase p) ∧
+    Spin.Coding.Sim (Spin.Coding.phase p) (Spin.Coding.padded p)
+Quantum.Spin.Coding.padded_capacity {p : ℝ} (hp : p ∈ Set.Ioo 0 1) :
+  Capacity.quantumCapacity (Spin.Coding.padded p) / Real.log 2 = Spin.Phase.rate p
+Quantum.Spin.Coding.near_perfect {ε : ℝ} (he : 0 < ε) :
+  ∃ p ∈ Set.Ioo 0 (1 / 2),
+    Capacity.channel (Spin.Coding.phase p) ∧
+      Capacity.channel (Spin.Coding.padded p) ∧
+        1 - ε < Capacity.quantumCapacity (Spin.Coding.phase p) / Real.log 2 ∧
+          1 - ε < Capacity.quantumCapacity (Spin.Coding.padded p) / Real.log 2 ∧
+            ∀ (n : ℕ),
+              (2 * p) ^ n * (1 / 9 ^ (n + 1) / 4) ≤ sInf (Spin.Phase.risks p (n + 1)) ∧
+                sInf (Spin.Phase.risks p (n + 1)) ≤ (1 / 3) ^ (n + 1) / 2
+Quantum.Spin.Phase.Measured.Tree.quadratic {r : ℝ} {n : ℕ} {f : Bool → Spin.Bit → ℝ}
+  (t : Spin.Phase.Measured.Tree r n f) (hr : r ∈ Set.Icc 0 (1 / 2)) (p : Bool) : Spin.Phase.Quadratic (f p)
+Quantum.Spin.Phase.Measured.Tree.floor {r : ℝ} {n : ℕ} {f : Bool → Spin.Bit → ℝ} (h : Spin.Phase.Measured.Tree r n f)
+  (hr : r ∈ Set.Icc 0 (1 / 2)) (x : Spin.Bit) (hx : ‖x‖ = 1) :
+  (2 * r) ^ (n - 1) * (1 / 9 ^ n / 4) ≤ (f true x + f false x) / 2
+Quantum.Spin.Phase.Measured.include_finite {r : ℝ} {n : ℕ} {f : Bool → Spin.Bit → ℝ} (h : Spin.Phase.Test r n f) :
+  Spin.Phase.Measured.Tree r n f
+Quantum.Spin.Phase.Measured.exponential {r : ℝ} (hr : r ∈ Set.Icc 0 (1 / 2)) (n : ℕ) :
+  (2 * r) ^ n * (1 / 9 ^ (n + 1) / 4) ≤ sInf (Spin.Phase.Measured.risks r (n + 1)) ∧
+    sInf (Spin.Phase.Measured.risks r (n + 1)) ≤ (1 / 3) ^ (n + 1) / 2
+Quantum.Spin.Phase.Measured.capacity_reversal {ε : ℝ} (he : 0 < ε) :
+  Capacity.quantumCapacity (Individual.Examples.kernel (Individual.Examples.symmetricMemory 1)) = 0 ∧
+    (∃ v L,
+        (∀ (n : ℕ), v n ∈ FixedSymmetric.risks QutritDevice.plus QutritDevice.minus 1 n) ∧
+          0 < L ∧ Rate v 2 L ∧ Rate (Physical.optimum QutritDevice.plus QutritDevice.minus 2) 2 L) ∧
+      ∃ p ∈ Set.Ioo 0 (1 / 2),
+        Capacity.channel (Spin.Coding.phase p) ∧
+          Capacity.channel (Spin.Coding.padded p) ∧
+            1 - ε < Capacity.quantumCapacity (Spin.Coding.phase p) / Real.log 2 ∧
+              1 - ε < Capacity.quantumCapacity (Spin.Coding.padded p) / Real.log 2 ∧
+                ∀ (n : ℕ),
+                  (2 * p) ^ n * (1 / 9 ^ (n + 1) / 4) ≤ sInf (Spin.Phase.Measured.risks p (n + 1)) ∧
+                    sInf (Spin.Phase.Measured.risks p (n + 1)) ≤ (1 / 3) ^ (n + 1) / 2
+Quantum.Spin.Phase.Measured.Tree.classical {n : ℕ} {f : Bool → Spin.Bit → ℝ}
+  (h : Spin.Phase.Measured.Tree (1 / 2) n f) : Spin.Phase.Measured.ClassicalBound n f
+Quantum.Spin.Phase.Measured.two_classical {e : ℝ} (h : e ∈ Spin.Phase.Measured.risks (1 / 2) 2) : 4289e-5 ≤ e
+Quantum.Spin.Batch.word_lower (D : Spin.Batch.Law) (c a : ℕ) :
+  1 ≤ (D.W + 1) / 2 * D.E (Spin.Batch.val c a) - (D.W - 1) / 2 * D.E (Spin.Batch.total c a)
+Quantum.Spin.Batch.word_upper (D : Spin.Batch.Law) {c a b : ℕ} (h : c + a ≤ b) :
+  (D.W + 1) / 2 * D.E (Spin.Batch.val c a) + (D.W - 1) / 2 * D.E (Spin.Batch.total c a) ≤ D.W * D.M b
+Quantum.Spin.Batch.Block.propagate {I J : Type} [Fintype I] [Fintype J] {b : ℕ} {c a : I → ℕ} {k : J → ℕ} {x y : I → ℝ}
+  {p m : J → ℝ} (h : Spin.Batch.Block b c a k x y p m) (P : Spin.Batch.Price) (e : J → ℝ) (pos : ∀ (j : J), 0 ≤ e j)
+  (child : ∀ (j : J), p j - P.w * m j ≤ P.w * e j) : ∑ i, x i - (P.add b).w * ∑ i, y i ≤ (P.add b).w * ∑ j, e j
+Quantum.Spin.Batch.Test.fixed {allowed : List ℕ → Prop} {P : Spin.Batch.Price} {p m e : ℝ}
+  (h : Spin.Batch.Test P allowed p m e) :
+  0 ≤ m ∧ 0 ≤ e ∧ ∃ s, allowed s ∧ p - (Spin.Batch.back P s).w * m ≤ (Spin.Batch.back P s).w * e
+Quantum.Spin.Batch.Test.abstention {allowed : List ℕ → Prop} {e : ℝ}
+  (h : Spin.Batch.Test Spin.Batch.base allowed 1 0 e) : ∃ s, allowed s ∧ 1 / (Spin.Batch.schedule s).w ≤ e
+Quantum.Spin.Batch.construction (D : Spin.Batch.Law) (b : ℕ) {z m : ℝ} (hz : 0 ≤ z) (hm : 0 ≤ m) :
+  Spin.Batch.Block b (Spin.Batch.ccol b) (Spin.Batch.acol b) (Spin.Batch.letters b) (Spin.Batch.frontIn D b z)
+    (Spin.Batch.backIn b m) (Spin.Batch.frontOut D b z) (Spin.Batch.backOut D b z m)
+Quantum.Spin.Batch.exact_schedule (s : List ℕ) :
+  IsLeast {e | Spin.Batch.Test Spin.Batch.base (fun x => x = s) 1 0 e} (1 / (Spin.Batch.schedule s).w)
+Quantum.Spin.Batch.abstention_schedule (n : ℕ) : 1 / (Spin.Batch.schedule (List.replicate n 1)).w = Spin.Z n
+Quantum.Spin.Batch.parallel (n : ℕ) : (Spin.Batch.schedule [n]).w = 3 ^ n
+Quantum.Spin.Batch.recurrence (D : Spin.Batch.Law) (b : ℕ) :
+  D.M b = (1 - D.r) * 3 ^ b + D.r * ∑ i, 2 ^ (b - ↑i) * (↑(b.choose ↑i) * D.M ↑i)
+Quantum.Spin.Batch.four_values :
+  (Spin.Batch.schedule [4]).w = 81 ∧
+    (Spin.Batch.schedule [1, 3]).w = 783 ∧
+      (Spin.Batch.schedule [2, 2]).w = 1809 ∧
+        (Spin.Batch.schedule [3, 1]).w = 879 ∧ (Spin.Batch.schedule (List.replicate 4 1)).w = 65535
+Quantum.Spin.Batch.one_feedback : IsLeast {e | Spin.Batch.Test Spin.Batch.base Spin.Batch.at_most_two 1 0 e} (1 / 1809)
+Quantum.Spin.Batch.triangular (P : Spin.Batch.Price) (b : ℕ) :
+  P.dist.M b = 3 ^ b + (P.w - 1) / 2 * Spin.Batch.lowerTerms P b
+Quantum.Spin.Batch.perturb_schedule {e : ℝ} (he : 0 ≤ e) (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) (hs : s ≠ [])
+  (h : e * 2 ^ s.sum ≤ 1 / 8) :
+  (Spin.Batch.back (Spin.Batch.tilted e he) s).w - 1 ≤ Spin.Batch.shiftFactor e s.sum * ((Spin.Batch.schedule s).w - 1)
+Quantum.Spin.Batch.less_than_twice {e : ℝ} (he : 0 ≤ e) (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i)
+  (h : e * 2 ^ s.sum ≤ 1 / 8) : (Spin.Batch.back (Spin.Batch.tilted e he) s).w ≤ 2 * (Spin.Batch.schedule s).w
+Quantum.Spin.Batch.Errors.comparison {allowed : List ℕ → Prop} {E : ℝ} {n : ℕ} (h : Spin.Batch.Errors allowed 1 0 E)
+  (budget : ∀ (s : List ℕ), allowed s → Spin.Batch.valid n s) :
+  ∃ s, allowed s ∧ 1 / (Spin.Batch.schedule s).w / 2 ^ (n + 4) ≤ E / 2
+Quantum.Spin.Batch.guess_on_abstention {allowed : List ℕ → Prop} {p m : ℝ} (s : List ℕ) (ok : allowed s) (hm : 0 ≤ m)
+  (h : (Spin.Batch.schedule s).w * m ≤ p) : Spin.Batch.Errors allowed p m (p / (Spin.Batch.schedule s).w - m)
+Quantum.Spin.Batch.error_interval {allowed : List ℕ → Prop} {n : ℕ}
+  (budget : ∀ (s : List ℕ), allowed s → Spin.Batch.valid n s) {s : List ℕ} (ok : allowed s)
+  (best : ∀ (t : List ℕ), allowed t → (Spin.Batch.schedule t).w ≤ (Spin.Batch.schedule s).w) :
+  Spin.Batch.optimalError allowed ∈
+    Set.Icc (1 / (Spin.Batch.schedule s).w / 2 ^ (n + 4)) (1 / (Spin.Batch.schedule s).w / 2)
+Quantum.Spin.Batch.uniform (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) :
+  (Spin.Batch.optimalError fun x => x = s) ∈
+    Set.Icc (1 / (Spin.Batch.schedule s).w / 2 ^ (s.sum + 4)) (1 / (Spin.Batch.schedule s).w / 2)
+Quantum.Spin.Batch.moment_upper (P : Spin.Batch.Price) (b : ℕ) : P.dist.M b ≤ ↑b.factorial * (3 * ((P.w + 1) / 2)) ^ b
+Quantum.Spin.Batch.moment_lower (P : Spin.Batch.Price) (b : ℕ) : P.w ^ b ≤ P.dist.M b
+Quantum.Spin.Batch.telescope (s : List ℕ) {n : ℕ} (h : s.sum ≤ n) (good : ∀ i ∈ s, 1 ≤ i) (ne : s ≠ []) :
+  Real.log 3 * ↑s.prod ≤ Real.log (Spin.Batch.schedule s).w ∧
+    Real.log (Spin.Batch.schedule s).w ≤ Real.log 3 * ↑s.prod + Spin.Batch.rem n s.length
+Quantum.Spin.Batch.best_schedule {n k : ℕ} (hk : 1 ≤ k) (hn : k ≤ n) :
+  ∃ s,
+    Spin.Batch.budget n k s ∧
+      ∀ (t : List ℕ), Spin.Batch.budget n k t → (Spin.Batch.schedule t).w ≤ (Spin.Batch.schedule s).w
+Quantum.Spin.Batch.best_abstention {allowed : List ℕ → Prop} {s : List ℕ} (ok : allowed s)
+  (best : ∀ (t : List ℕ), allowed t → (Spin.Batch.schedule t).w ≤ (Spin.Batch.schedule s).w) :
+  Spin.Batch.optimalAbstention allowed = 1 / (Spin.Batch.schedule s).w
+Quantum.Spin.Batch.batch_law {n k : ℕ} (hk : 2 ≤ k) (hn : k ≤ n) (R : ℝ) :
+  R ∈ {Spin.Batch.optimalAbstention (Spin.Batch.budget n k), Spin.Batch.optimalError (Spin.Batch.budget n k)} →
+    0 < R ∧ |-Real.log R - Spin.Batch.lead n k| ≤ Spin.Batch.constant k * Spin.Batch.scale n k
+Quantum.Spin.Batch.Tensor.signed_column {b : ℕ} (w : Spin.Batch.Tensor.Word b) (n : ℕ) :
+  ∑ j, Spin.Batch.t n ^ Spin.Batch.Tensor.agreements j * (Spin.Batch.Tensor.mass w j * Spin.Batch.Tensor.phase w j) =
+    Spin.Batch.val (Spin.Batch.Tensor.count Spin.Batch.Tensor.Letter.c w)
+      (Spin.Batch.Tensor.count Spin.Batch.Tensor.Letter.a w) n
+Quantum.Spin.Batch.Tensor.mass_column {b : ℕ} (w : Spin.Batch.Tensor.Word b) (n : ℕ) :
+  ∑ j, Spin.Batch.t n ^ Spin.Batch.Tensor.agreements j * Spin.Batch.Tensor.mass w j =
+    Spin.Batch.total (Spin.Batch.Tensor.count Spin.Batch.Tensor.Letter.c w)
+      (Spin.Batch.Tensor.count Spin.Batch.Tensor.Letter.a w) n
+Quantum.Spin.Batch.Tensor.block {b : ℕ} {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (x y : Spin.Batch.Tensor.Word b → G) :
+  Spin.Batch.Block b (Spin.Batch.Tensor.count Spin.Batch.Tensor.Letter.c)
+    (Spin.Batch.Tensor.count Spin.Batch.Tensor.Letter.a) Spin.Batch.Tensor.agreements (fun w => ‖x w‖ ^ 2)
+    (fun w => ‖y w‖ ^ 2) (Spin.Batch.Tensor.P x y) (Spin.Batch.Tensor.M x y)
+Quantum.Spin.Batch.Tensor.lower {b : ℕ} {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (x y : Spin.Batch.Tensor.Word b → G) (D : Spin.Batch.Price) (e : Spin.Batch.Tensor.Result b → ℝ)
+  (pos : ∀ (j : Spin.Batch.Tensor.Result b), 0 ≤ e j)
+  (child :
+    ∀ (j : Spin.Batch.Tensor.Result b), Spin.Batch.Tensor.P x y j - D.w * Spin.Batch.Tensor.M x y j ≤ D.w * e j) :
+  ∑ w, ‖x w‖ ^ 2 - (D.add b).w * ∑ w, ‖y w‖ ^ 2 ≤ (D.add b).w * ∑ j, e j
+Quantum.Spin.Batch.Tensor.normalized_input (D : Spin.Batch.Law) {z m : ℝ} (hz : 0 ≤ z) (hm : 0 ≤ m) (b : ℕ) :
+  ∑ w, ‖Spin.Batch.Tensor.X D z w‖ ^ 2 = z * D.M b ∧ ∑ w, ‖Spin.Batch.Tensor.Y m w‖ ^ 2 = m
+Quantum.Spin.Batch.Tensor.output {b : ℕ} (D : Spin.Batch.Law) {z m : ℝ} (hz : 0 ≤ z) (hm : 0 ≤ m)
+  (j : Spin.Batch.Tensor.Result b) :
+  (Spin.Batch.Tensor.P (Spin.Batch.Tensor.X D z) (Spin.Batch.Tensor.Y m) j +
+        Spin.Batch.Tensor.M (Spin.Batch.Tensor.X D z) (Spin.Batch.Tensor.Y m) j =
+      z * Spin.Batch.moment D 2 (Spin.Batch.Tensor.hits j) + if j = Spin.Batch.Tensor.allA b then m else 0) ∧
+    Spin.Batch.Tensor.P (Spin.Batch.Tensor.X D z) (Spin.Batch.Tensor.Y m) j -
+        Spin.Batch.Tensor.M (Spin.Batch.Tensor.X D z) (Spin.Batch.Tensor.Y m) j =
+      z * Spin.Batch.moment D 0 (Spin.Batch.Tensor.hits j) - if j = Spin.Batch.Tensor.allA b then m else 0
+Quantum.Spin.Batch.Tensor.balance {b : ℕ} (D : Spin.Batch.Price) {z m : ℝ} (hz : 0 ≤ z) (hm : 0 ≤ m)
+  (j : Spin.Batch.Tensor.Result b) :
+  Spin.Batch.Tensor.P (Spin.Batch.Tensor.X D.dist z) (Spin.Batch.Tensor.Y m) j =
+    D.w * Spin.Batch.Tensor.M (Spin.Batch.Tensor.X D.dist z) (Spin.Batch.Tensor.Y m) j +
+      if j = Spin.Batch.Tensor.allA b then z - D.w * m else 0
+Quantum.Spin.Batch.Tensor.build (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) {p m : ℝ} (hm : 0 ≤ m)
+  (h : (Spin.Batch.schedule s).w * m ≤ p) : Spin.Batch.Tensor.Plan s p m (p / (Spin.Batch.schedule s).w - m)
+Quantum.Spin.Batch.Tensor.optimum (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) :
+  IsLeast {e | Spin.Batch.Tensor.Plan s 1 0 e} (1 / (Spin.Batch.schedule s).w)
+Quantum.Spin.Batch.Tensor.qubit {b : ℕ} {x y : Spin.Batch.Tensor.Word b → ℂ} (h : Spin.Batch.Tensor.DisjointPair x y)
+  {p m : ℝ} (a : ∑ w, ‖x w‖ ^ 2 = p) (d : ∑ w, ‖y w‖ ^ 2 = m) :
+  (∃ U,
+      U (Spin.Batch.Tensor.memory b (Spin.front p)) = Spin.Batch.Tensor.register x ∧
+        U (Spin.Batch.Tensor.memory b (Spin.back m)) = Spin.Batch.Tensor.register y) ∧
+    ∃ V,
+      V (Spin.Batch.Tensor.register x) = Spin.Batch.Tensor.memory b (Spin.front p) ∧
+        V (Spin.Batch.Tensor.register y) = Spin.Batch.Tensor.memory b (Spin.back m)
+Quantum.Spin.Batch.Tensor.compress {b : ℕ} {x y : Spin.Batch.Tensor.Word b → ℂ} (h : Spin.Batch.Tensor.DisjointPair x y)
+  (j : Spin.Batch.Tensor.Result b) :
+  ∃ V,
+    V (Spin.Batch.Tensor.register (Spin.Batch.Tensor.left x y j)) =
+        Spin.Batch.Tensor.memory b (Spin.front (Spin.Batch.Tensor.P x y j)) ∧
+      V (Spin.Batch.Tensor.register (Spin.Batch.Tensor.right x y j)) =
+        Spin.Batch.Tensor.memory b (Spin.back (Spin.Batch.Tensor.M x y j))
+Quantum.Spin.Batch.Tensor.increase {v t : ℝ} (hv : v ∈ Set.Icc 0 1) (ht : t ∈ Set.Icc v 1) :
+  Spin.Batch.Tensor.Transfer v t
+Quantum.Spin.Batch.Tensor.printed_value (s : List ℕ) (v : ℝ) :
+  Spin.Batch.Tensor.value s v =
+    max 0 (((1 + 1 / (Spin.Batch.schedule s).w) * v - (1 - 1 / (Spin.Batch.schedule s).w)) / 2)
+Quantum.Spin.Batch.Tensor.all_inputs (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) {v : ℝ} (hv : v ∈ Set.Icc 0 1) :
+  ∃ t ∈ Set.Icc v 1,
+    Spin.Batch.Tensor.Transfer v t ∧
+      Spin.Batch.Tensor.Plan s (Spin.Batch.Tensor.posMass t) (Spin.Batch.Tensor.negMass t) (Spin.Batch.Tensor.value s v)
+Quantum.Spin.Batch.Tensor.all_overlaps (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) {v : ℝ} (hv : v ∈ Set.Icc 0 1) :
+  IsLeast (Spin.Batch.Tensor.costs s v) (Spin.Batch.Tensor.value s v)
+Quantum.Spin.Batch.Parallel.translate (D : Spin.Optics) (s : ℝ) (g : ℕ → ℝ) (i : ℕ) :
+  Spin.Batch.Parallel.price D s g i = Spin.Batch.Parallel.raise (Spin.Batch.Parallel.lam D) (fun k => s + g k) i
+Quantum.Spin.Batch.Parallel.returned_gap {D : Spin.Optics} {Y : Spin.Batch.Parallel.Excess} {b : ℕ} {s : ℝ} {g : ℕ → ℝ}
+  (v : Spin.Batch.Parallel.Valid D Y b s g) : 0 ≤ Spin.Batch.Parallel.returned D s g b - s
+Quantum.Spin.Batch.Parallel.returned_mono {D : Spin.Optics} {Y : Spin.Batch.Parallel.Excess} {b : ℕ} {s t : ℝ}
+  {g h : ℕ → ℝ} (v : Spin.Batch.Parallel.Valid D Y b s g) (u : Spin.Batch.Parallel.Valid D Y b t h) (le : s ≤ t) :
+  Spin.Batch.Parallel.returned D s g b - s ≤ Spin.Batch.Parallel.returned D t h b - t
+Quantum.Spin.Batch.Parallel.columns {D : Spin.Optics} {g : ℕ → ℝ} {s : ℝ} {Y : Spin.Batch.Parallel.Excess} {b : ℕ}
+  (v : Spin.Batch.Parallel.Valid D Y b s g) (w : List Spin.Batch.Tensor.Letter) (hw : w.length = b) :
+  s ≤ Spin.Batch.Parallel.tensor D true w (Spin.Batch.Parallel.price D s g) - Spin.Batch.Parallel.tensor D false w g ∧
+    Spin.Batch.Parallel.tensor D true w (Spin.Batch.Parallel.price D s g) + Spin.Batch.Parallel.tensor D false w g ≤
+        2 * Spin.Batch.Parallel.price D s g b - Spin.Batch.Parallel.argument D s g b ∧
+      (Spin.Batch.Tensor.Letter.a ∉ w →
+        Spin.Batch.Parallel.tensor D true w (Spin.Batch.Parallel.price D s g) - Spin.Batch.Parallel.tensor D false w g =
+          s)
+Quantum.Spin.Batch.Parallel.word_bound {D : Spin.Optics} {g : ℕ → ℝ} {s : ℝ} {Y : Spin.Batch.Parallel.Excess} {b : ℕ}
+  (v : Spin.Batch.Parallel.Valid D Y b s g) (w : List Spin.Batch.Tensor.Letter) (hw : w.length = b) {p m : ℝ}
+  (hp : 0 ≤ p) (hm : 0 ≤ m) :
+  Spin.Batch.Parallel.returned D s g b * (p - m) - (Spin.Batch.Parallel.returned D s g b - s) * (p + m) ≤
+    Spin.Batch.Parallel.tensor D true w (Spin.Batch.Parallel.price D s g) * (p - m) -
+      Spin.Batch.Parallel.tensor D false w g * (p + m)
+Quantum.Spin.Batch.Parallel.support {D : Spin.Optics} {g : ℕ → ℝ} {s : ℝ} {Y : Spin.Batch.Parallel.Excess} {b : ℕ}
+  {I : Type} [Fintype I] (v : Spin.Batch.Parallel.Valid D Y b s g) (w : I → List Spin.Batch.Tensor.Letter)
+  (hw : ∀ (i : I), (w i).length = b) (p m : I → ℝ) (hp : ∀ (i : I), 0 ≤ p i) (hm : ∀ (i : I), 0 ≤ m i) {E : ℝ}
+  (child :
+    ∑ i,
+        (Spin.Batch.Parallel.tensor D true (w i) (Spin.Batch.Parallel.price D s g) * (p i - m i) -
+          Spin.Batch.Parallel.tensor D false (w i) g * (p i + m i)) ≤
+      E) :
+  Spin.Batch.Parallel.returned D s g b * ∑ i, (p i - m i) -
+      (Spin.Batch.Parallel.returned D s g b - s) * ∑ i, (p i + m i) ≤
+    E
+Quantum.Spin.Batch.Lab.Reading.average {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℂ G] (R : Spin.Batch.Lab.Reading H G) (x y : H) :
+  R.cost x y = (‖R.unknown (x + y)‖ ^ 2 + ‖R.unknown (x - y)‖ ^ 2) / 2
+Quantum.Spin.Batch.Lab.Reading.bound {H G : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G]
+  [InnerProductSpace ℂ G] {R : Spin.Batch.Lab.Reading H G} {x y : H} (h : R.certain x y) :
+  |‖x‖ ^ 2 - ‖y‖ ^ 2| ≤ R.cost x y
+Quantum.Spin.Batch.Lab.optimal_read {p m : ℝ} (hm : 0 ≤ m) (hp : m ≤ p) :
+  ∃ R, R.certain (Spin.front p) (Spin.back m) ∧ R.cost (Spin.front p) (Spin.back m) = p - m
+Quantum.Spin.Batch.integrate {Ω : Type} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} (P : ℝ → ℝ → ℝ → Prop)
+  (plus : ∀ {a b c d e f : ℝ}, P a b c → P d e f → P (a + d) (b + e) (c + f))
+  (mult : ∀ {a b c r : ℝ}, P a b c → 0 ≤ r → P (r * a) (r * b) (r * c)) {x y z : Ω → ℝ}
+  (hx : MeasureTheory.Integrable x μ) (hy : MeasureTheory.Integrable y μ) (hz : MeasureTheory.Integrable z μ)
+  {S : Set Ω} (good : ∀ᵐ (i : Ω) ∂μ, i ∈ S) (ne : S.Nonempty) (step : ∀ i ∈ S, P (x i) (y i) (z i)) :
+  P (∫ (i : Ω), x i ∂μ) (∫ (i : Ω), y i ∂μ) (∫ (i : Ω), z i ∂μ)
+Quantum.Spin.Batch.Lab.Experiment.reduce {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {sure : Bool}
+  {allowed : List ℕ → Prop} {x y : H} {e : ℝ} (h : Spin.Batch.Lab.Experiment sure allowed x y e) :
+  (sure = true → Spin.Batch.Test Spin.Batch.base allowed (‖x‖ ^ 2) (‖y‖ ^ 2) e) ∧
+    (sure = false → Spin.Batch.Errors allowed (‖x‖ ^ 2) (‖y‖ ^ 2) e)
+Quantum.Spin.Batch.Lab.realize {s : List ℕ} {p m e : ℝ} {allowed : List ℕ → Prop} (sure : Bool)
+  (h : Spin.Batch.Tensor.Plan s p m e) (ok : allowed s) :
+  Spin.Batch.Lab.Experiment sure allowed (Spin.front p) (Spin.back m) e
+Quantum.Spin.Batch.Lab.exact {s : List ℕ} {allowed : List ℕ → Prop} {n : ℕ}
+  (budget : ∀ (t : List ℕ), allowed t → Spin.Batch.valid n t) (ok : allowed s)
+  (best : ∀ (t : List ℕ), allowed t → (Spin.Batch.schedule t).w ≤ (Spin.Batch.schedule s).w) :
+  IsLeast (Spin.Batch.Lab.costs true allowed) (1 / (Spin.Batch.schedule s).w)
+Quantum.Spin.Batch.Lab.interval {s : List ℕ} {allowed : List ℕ → Prop} {n : ℕ}
+  (budget : ∀ (t : List ℕ), allowed t → Spin.Batch.valid n t) (ok : allowed s)
+  (best : ∀ (t : List ℕ), allowed t → (Spin.Batch.schedule t).w ≤ (Spin.Batch.schedule s).w) :
+  sInf (Spin.Batch.Lab.costs false allowed) ∈
+    Set.Icc (1 / (Spin.Batch.schedule s).w / 2 ^ (n + 4)) (1 / (Spin.Batch.schedule s).w / 2)
+Quantum.Spin.Batch.Lab.fixed (s : List ℕ) (good : ∀ i ∈ s, 1 ≤ i) :
+  IsLeast (Spin.Batch.Lab.costs true fun x => x = s) (1 / (Spin.Batch.schedule s).w) ∧
+    sInf (Spin.Batch.Lab.costs false fun x => x = s) ∈
+      Set.Icc (1 / (Spin.Batch.schedule s).w / 2 ^ (s.sum + 4)) (1 / (Spin.Batch.schedule s).w / 2)
+Quantum.Spin.Batch.Lab.batch_law {n k : ℕ} (hk : 2 ≤ k) (hn : k ≤ n) (sure : Bool) :
+  have R := sInf (Spin.Batch.Lab.costs sure (Spin.Batch.budget n k));
+  0 < R ∧ |-Real.log R - Spin.Batch.lead n k| ≤ Spin.Batch.constant k * Spin.Batch.scale n k
+Quantum.Spin.Batch.Tensor.product_entry {b : ℕ} (p : Bool) (j t : Spin.Batch.Tensor.Result b)
+  (w : Spin.Batch.Tensor.Word b) :
+  Spin.Batch.Tensor.productEntry p j t w =
+    if w = Spin.Batch.Tensor.origin j t then Spin.Batch.Tensor.amplitude p j w else 0
+Quantum.Spin.Batch.Tensor.unique_tag {b : ℕ} (j : Spin.Batch.Tensor.Result b) :
+  Function.Injective (Spin.Batch.Tensor.origin j)
+Quantum.Spin.Batch.Tensor.surviving {b : ℕ} (j : Spin.Batch.Tensor.Result b) (w : Spin.Batch.Tensor.Word b)
+  (h : Spin.Batch.Tensor.mass w j ≠ 0) : ∃ t, Spin.Batch.Tensor.origin j t = w
+Quantum.Spin.Batch.Tensor.unsupported {b : ℕ} {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (j : Spin.Batch.Tensor.Result b) (w : Spin.Batch.Tensor.Word b) (h : ¬∃ t, Spin.Batch.Tensor.origin j t = w)
+  (x y : Spin.Batch.Tensor.Word b → G) : (Spin.Batch.Lab.lout x y j).ofLp w = 0 ∧ (Spin.Batch.Lab.rout x y j).ofLp w = 0
+Quantum.Spin.Batch.Tensor.laboratory {b : ℕ} {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+  (j t : Spin.Batch.Tensor.Result b) (x y : Spin.Batch.Tensor.Word b → G) :
+  (1 / 2) • (Spin.Batch.Tensor.physical true j t (x + y) + Spin.Batch.Tensor.physical false j t (x - y)) =
+      (Spin.Batch.Lab.lout x y j).ofLp (Spin.Batch.Tensor.origin j t) ∧
+    (1 / 2) • (Spin.Batch.Tensor.physical true j t (x + y) - Spin.Batch.Tensor.physical false j t (x - y)) =
+      (Spin.Batch.Lab.rout x y j).ofLp (Spin.Batch.Tensor.origin j t)

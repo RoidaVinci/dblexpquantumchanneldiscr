@@ -1,0 +1,246 @@
+replaying Challenge
+replaying Quantum
+replaying Quantum.Spin.TwoCalls.Weighted
+replaying Quantum.Spin.TwoCalls.Printout
+replaying Quantum.Spin.Detector.SpinGates
+replaying Quantum.Spin.Detector.Qutrit
+replaying Quantum.Adaptive.Physical.PhysicalAllClean
+replaying Quantum.Noise.Replacement.HiddenNoise
+replaying Quantum.Noise.Replacement.HiddenCircuit
+replaying Quantum.Memory.Individual.IndividualTree
+replaying Quantum.Memory.Individual.IndividualEffect
+replaying Quantum.Memory.Individual.Individual
+replaying Quantum.Foundations.Gram
+replaying Quantum.Foundations.Common
+replaying Quantum.Noise.Crossover.CrossoverReset
+replaying Quantum.Noise.Crossover.CrossoverBinomial
+Compiler auxiliary excluded from kernel replay Quantum.Crossover.surviving._unsafe_rec
+replaying Quantum.Experiments.TwoCalls.ExperimentReset
+Compiler auxiliary excluded from kernel replay Quantum.Memory.Experiment.Reset.average._unsafe_rec
+replaying Quantum.Experiments.Control.ControlDistance
+replaying Quantum.Adaptive.Height.Device
+replaying Quantum.Memory.Sharing.SharingForms
+replaying Quantum.Memory.Sharing.SharingProduct
+Compiler auxiliary excluded from kernel replay Quantum.Sharing.prodAmp._unsafe_rec
+replaying Quantum.Examples.FlagDetector.Protocol
+replaying Quantum.Examples.FlagDetector.Test
+Compiler auxiliary excluded from kernel replay Quantum.Qubit.penalty._unsafe_rec
+replaying Quantum.Foundations.Conversion
+replaying Quantum.Memory.Sharing.SharingProtocol
+replaying Quantum.Examples.Binary.Deficit
+replaying Quantum.Foundations.Rate
+replaying Quantum.Examples.Binary.Curve
+replaying Quantum.Memory.Sharing.SharingAngle
+replaying Quantum.Memory.Sharing.SharingChannel
+replaying Quantum.Examples.FlagDetector.Line
+replaying Quantum.Examples.Binary.OneCall
+replaying Quantum.Memory.Sharing.Sharing
+Compiler auxiliary excluded from kernel replay Quantum.Sharing.power._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Sharing.tensor._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Sharing.total._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Sharing.stopped._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Sharing.Word._unsafe_rec
+replaying Quantum.Adaptive.Geometry.GainContinuity
+replaying Quantum.Memory.Cutoff.Cutoff
+replaying Quantum.Adaptive.Rates.CrossoverIteration
+replaying Quantum.Adaptive.Rates.CrossoverRate
+replaying Quantum.Adaptive.Geometry.Gain
+replaying Quantum.Adaptive.Geometry.Compact
+replaying Quantum.Adaptive.Geometry.Compress
+replaying Quantum.Adaptive.Height.Progress
+replaying Quantum.Adaptive.Height.Start
+replaying Quantum.Adaptive.Geometry.ProbeAngle
+replaying Quantum.Adaptive.Height.Power
+replaying Quantum.Examples.FlagDetector.Flags
+replaying Quantum.Adaptive.Height.HeightUpper
+replaying Quantum.Adaptive.Height.HeightLower
+replaying Quantum.Adaptive.Height.Weighted
+replaying Quantum.Adaptive.Height.Height
+Compiler auxiliary excluded from kernel replay Quantum.Height.level._unsafe_rec
+replaying Quantum.Adaptive.Physical.PhysicalAll
+replaying Quantum.Adaptive.Physical.PhysicalAllZero
+replaying Quantum.Adaptive.Physical.Physical
+replaying Quantum.Adaptive.Physical.PhysicalExponential
+replaying Quantum.Adaptive.Rates.Classification
+replaying Quantum.Adaptive.Exponential.Exponential
+replaying Quantum.Adaptive.General.GeneralCutoff
+replaying Quantum.Adaptive.General.GeneralAttain
+replaying Quantum.Adaptive.General.GeneralExact
+replaying Quantum.Adaptive.Geometry.Endpoint
+replaying Quantum.Adaptive.Geometry.EndpointProbe
+replaying Quantum.Adaptive.Geometry.EndpointBasis
+replaying Quantum.Adaptive.General.GeneralLine
+replaying Quantum.Adaptive.General.General
+replaying Quantum.Adaptive.Rates.CrossoverAdaptive
+replaying Quantum.Adaptive.Rates.CrossoverSlope
+Compiler auxiliary excluded from kernel replay Quantum.Adaptive.price._unsafe_rec
+replaying Quantum.Adaptive.Rates.CrossoverStability
+replaying Quantum.Memory.Cutoff.CutoffRate
+replaying Quantum.Memory.Cutoff.CutoffProgress
+replaying Quantum.Memory.Cutoff.CutoffBarrier
+replaying Quantum.Memory.Cutoff.CutoffAttain
+replaying Quantum.Memory.Sharing.SharingExtension
+replaying Quantum.Memory.Sharing.SharingEncode
+replaying Quantum.Adaptive.Height.DeviceLine
+replaying Quantum.Adaptive.Exponential.ExponentialDistinct
+replaying Quantum.Adaptive.Exponential.ExponentialProbe
+replaying Quantum.Adaptive.Exponential.ExponentialHeight
+replaying Quantum.Adaptive.Exponential.ExponentialIdentity
+replaying Quantum.Adaptive.Exponential.ExponentialMemory
+replaying Quantum.Adaptive.General.GeneralRate
+replaying Quantum.Adaptive.Geometry.GainRegular
+replaying Quantum.Adaptive.Geometry.LogRegular
+replaying Quantum.Adaptive.Geometry.LogRegularBase
+replaying Quantum.Adaptive.Geometry.LogRegularSteps
+replaying Quantum.Adaptive.Geometry.LogRegularBounds
+replaying Quantum.Adaptive.Height.Repair
+replaying Quantum.Adaptive.Height.LayerSignal
+replaying Quantum.Adaptive.Height.Layers
+replaying Quantum.Adaptive.Geometry.Envelope
+Compiler auxiliary excluded from kernel replay Quantum.Height.envelope._unsafe_rec
+replaying Quantum.Memory.Examples.MemoryExamples
+replaying Quantum.Memory.Examples.MemoryExamplesSymmetric
+replaying Quantum.Memory.Examples.MemoryExamplesDicke
+replaying Quantum.Memory.Capacity.CapacityDiscard
+replaying Quantum.Memory.Capacity.CapacityDicke
+replaying Quantum.Memory.Capacity.CapacitySymmetric
+Compiler auxiliary excluded from kernel replay Quantum.Capacity.ones._unsafe_rec
+replaying Quantum.Memory.Capacity.CapacityRate
+replaying Quantum.Memory.Capacity.CapacityUses
+Compiler auxiliary excluded from kernel replay Quantum.Capacity.uses._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Capacity.AllMarginals._unsafe_rec
+replaying Quantum.Memory.Capacity.CapacityChannel
+replaying Quantum.Memory.Capacity.Capacity
+replaying Quantum.Adaptive.Physical.PhysicalRate
+replaying Quantum.Adaptive.Physical.PhysicalTree
+replaying Quantum.Adaptive.Records.ContinuousRecord
+replaying Quantum.Adaptive.Records.ContinuousForms
+replaying Quantum.Adaptive.Records.ContinuousIntegral
+replaying Quantum.Memory.Sharing.FixedSymmetric
+replaying Quantum.Memory.Sharing.FixedSymmetricAttain
+replaying Quantum.Memory.Sharing.FixedSymmetricChannel
+replaying Quantum.Adaptive.Physical.PhysicalExtension
+replaying Quantum.Adaptive.Physical.PhysicalState
+replaying Quantum.Adaptive.Physical.PhysicalTensor
+replaying Quantum.Adaptive.Physical.PhysicalMarginals
+replaying Quantum.Memory.Capacity.CapacityEnvironment
+replaying Quantum.Spin.Optimum.Rate
+replaying Quantum.Examples.Qutrit.QutritDevice
+replaying Quantum.Examples.Qutrit.QutritDevicePeak
+replaying Quantum.Examples.Qutrit.Qutrit
+replaying Quantum.Examples.Qutrit.QutritDeviceBridge
+replaying Quantum.Examples.Qutrit.QutritDeviceCore
+replaying Quantum.Geometry.Choi.ChoiSpace
+replaying Quantum.Geometry.Choi.ChoiTrace
+replaying Quantum.Geometry.Choi.ChoiSupport
+replaying Quantum.Examples.Qutrit.QutritIteration
+Compiler auxiliary excluded from kernel replay Quantum.Qutrit.iter._unsafe_rec
+replaying Quantum.Examples.Qutrit.QutritSupport
+replaying Quantum.Spin.TwoCalls.Backup
+replaying Quantum.Spin.TwoCalls.Preparation
+replaying Quantum.Spin.TwoCalls.Frontier
+replaying Quantum.Spin.TwoCalls.Optimum
+replaying Quantum.Spin.TwoCalls.Trials
+replaying Quantum.Experiments.Trials.TrialsProbability
+replaying Quantum.Experiments.Trials.TrialsNumbers
+Compiler auxiliary excluded from kernel replay Quantum.Trials.partialWeight._unsafe_rec
+replaying Quantum.Spin.Records.SignLoss
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Circuit.wrong._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Circuit.AtCall._unsafe_rec
+replaying Quantum.Spin.Optimum.Attainment
+replaying Quantum.Spin.Optimum.Circuits
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Circuit.defect._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Circuit.error._unsafe_rec
+replaying Quantum.Spin.Optimum.Recursion
+Compiler auxiliary excluded from kernel replay Quantum.Spin.sheet._unsafe_rec
+replaying Quantum.Spin.TwoCalls.Erasure
+replaying Quantum.Spin.TwoCalls.Angles
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Angles.iterate._unsafe_rec
+replaying Quantum.Spin.Tensor.Parallel
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Batch.Parallel.tensor._unsafe_rec
+replaying Quantum.Spin.Tensor.Words
+replaying Quantum.Spin.Batches.Schedules
+replaying Quantum.Spin.Batches.Error
+replaying Quantum.Spin.Batches.Construction
+replaying Quantum.Spin.Batches.Recurrence
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Batch.back._unsafe_rec
+replaying Quantum.Spin.Batches.Moments
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Batch.schedule._unsafe_rec
+replaying Quantum.Spin.Tensor.Detector
+replaying Quantum.Spin.Memory.Dephasing
+replaying Quantum.Spin.TwoCalls.Benchmarks
+replaying Quantum.Spin.Batches.Experiment
+replaying Quantum.Spin.Records.LastSign
+replaying Quantum.Spin.Records.Observers
+replaying Quantum.Spin.Batches.Instruments
+replaying Quantum.Spin.Tensor.Overlap
+replaying Quantum.Spin.Tensor.Realization
+replaying Quantum.Spin.Detector.Reference
+replaying Quantum.Spin.Ports.Noise
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Ports.Plan.reverseLast._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Ports.Plan.wrong._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Ports.Plan.transfer._unsafe_rec
+replaying Quantum.Spin.Records.Recovery
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.reverseLast._unsafe_rec
+replaying Quantum.Spin.Records.TracePenalty
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.FiniteRef._unsafe_rec
+replaying Quantum.Spin.Records.FourOutcomes
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.defect._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.likelihood._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.compile._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.wrong._unsafe_rec
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Raw.Fair._unsafe_rec
+replaying Quantum.Spin.Records.TraceDistance
+replaying Quantum.Spin.Ports.Intermediate
+replaying Quantum.Spin.Ports.Experiment
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Ports.inert._unsafe_rec
+replaying Quantum.Spin.Memory.Comparison
+replaying Quantum.Spin.Memory.MeasuredFeedback
+replaying Quantum.Spin.Records.Continuous
+replaying Quantum.Spin.Capacity.Formula
+replaying Quantum.Spin.Memory.RepeatedTest
+replaying Quantum.Spin.Capacity.RandomCodes
+replaying Quantum.Spin.Capacity.TypicalWords
+Compiler auxiliary excluded from kernel replay Quantum.Spin.Coding.shift._unsafe_rec
+replaying Quantum.Spin.Capacity.Converse
+replaying Quantum.Spin.Figure.Interpolation
+replaying Quantum.Spin.Figure.PlotData
+replaying Quantum.Spin.Figure.Certificates
+replaying Quantum.Spin.Detector.CommonMass
+replaying Quantum.Parallel.Sharpness.ParallelSharp
+replaying Quantum.Noise.Replacement.HiddenRate
+replaying Quantum.Noise.Replacement.HiddenAttain
+replaying Quantum.Memory.Individual.IndividualBridge
+replaying Quantum.Noise.Replacement.HiddenLower
+replaying Quantum.Examples.FlagDetector.FlagNoise
+replaying Quantum.Examples.FlagDetector.FlagLine
+replaying Quantum.Experiments.Control.ControlIsometry
+replaying Quantum.Parallel.Sharpness.ParallelReadout
+replaying Quantum.Parallel.Sharpness.ParallelCoordinates
+Compiler auxiliary excluded from kernel replay Quantum.Parallel.Measurement.unpack._unsafe_rec
+replaying Quantum.Parallel.Sharpness.ParallelChannel
+replaying Quantum.Parallel.Bounds.ParallelBudget
+replaying Quantum.Parallel.Bounds.ParallelConverse
+replaying Quantum.Parallel.Bounds.FilterCost
+replaying Quantum.Parallel.Bounds.FilterBranches
+Compiler auxiliary excluded from kernel replay Quantum.FilterPower.interleave._unsafe_rec
+replaying Quantum.Parallel.Bounds.FilterMatrix
+replaying Quantum.Parallel.Bounds.FilterBound
+replaying Quantum.Parallel.Bounds.FilterPower
+replaying Quantum.Parallel.Sharpness.ParallelHeight
+replaying Quantum.Parallel.Sharpness.ParallelValid
+replaying Quantum.Parallel.Sharpness.ParallelRate
+replaying Quantum.Parallel.Sharpness.ParallelTest
+replaying Quantum.Parallel.Sharpness.ParallelWords
+replaying Quantum.Parallel.Sharpness.ParallelCoeff
+Compiler auxiliary excluded from kernel replay Quantum.Parallel.coeff._unsafe_rec
+replaying Quantum.Parallel.Sharpness.ParallelGeometry
+replaying Quantum.Noise.Replacement.HiddenFixed
+replaying Quantum.Noise.Replacement.HiddenRepeat
+replaying Quantum.Noise.Reset.ResetMemoryNoise
+replaying Quantum.Noise.Reset.ResetMemoryCircuit
+replaying Quantum.Memory.Capacity.CapacityPrivate
+replaying Quantum.Adaptive.Physical.Sandwich
+replaying Quantum.Adaptive.Records.Continuous
+PASS. Kernel replay of 5651 project declarations succeeded.
+PASS. Replay inventory matches every project proof file.

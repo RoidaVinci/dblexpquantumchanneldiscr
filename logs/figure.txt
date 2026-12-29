@@ -1,0 +1,1 @@
+PASS. All 80 Figure 2 coordinates agree exactly with the Lean witnesses.

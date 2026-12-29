@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum channel discrimination · Lean companion</title>
+<style>
+*{box-sizing:border-box}html{color:#202b33;background:white;font:15px/1.55 system-ui,sans-serif}
+body,h1,h2,p,pre{margin:0}a{color:#00655e;text-underline-offset:3px}a:hover{text-decoration:underline}
+header{display:flex;align-items:center;gap:22px;padding:16px 24px;border-bottom:1px solid #d5deda;background:#fff}
+header strong{font:600 21px/1.2 Georgia,serif}header small{color:#536570}header a{margin-left:auto;font-weight:600}
+#layout{display:grid;grid-template-columns:282px minmax(0,1fr);min-height:calc(100vh - 62px)}
+nav{padding:22px 16px 60px;background:#f6f8f7;border-right:1px solid #dbe2df;height:100vh;position:sticky;top:0;overflow:auto}
+input{font:inherit;font-size:14px;padding:9px 12px;background:white;color:inherit;width:100%;border:1px solid #b6c5c1;border-radius:5px}
+input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #02766c;outline-offset:3px}
+nav h2,nav summary{font:650 13px/1.4 system-ui;color:#34454c;margin:20px 7px 6px}
+nav a{display:block;padding:5px 9px;font-size:13px;text-decoration:none;line-height:1.45;color:#42535f;overflow-wrap:anywhere}
+nav a:hover,nav a[aria-current]{color:#005b52;background:#dceee9;border-radius:3px}nav a[aria-current]{font-weight:650}
+nav summary{cursor:pointer}nav details details{padding-left:8px}nav details details summary{margin-top:8px;font-weight:500}
+main{padding:34px 42px;min-width:0;max-width:1130px;width:100%;margin:0 auto;overflow-wrap:anywhere}
+h1{font:500 34px/1.2 Georgia,serif;margin:10px 0 14px}p{max-width:74ch;margin:10px 0 18px;color:#394c52}
+.meta{font:13px/1.5 system-ui;color:#54666c;overflow-wrap:anywhere}.crumb{color:#00655e;font-size:14px;font-weight:650}
+.identifier,code,pre{font-family:'DejaVu Sans Mono','SFMono-Regular',Consolas,monospace}
+.identifier{color:#75492c;font-size:13px}.mini{font-size:13px;color:#4b606a;margin:18px 0 8px}
+pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;color:#192e3c}
+pre a{color:#00675d;text-decoration:underline;text-decoration-color:#a2c8c1;text-decoration-style:dotted}
+pre a:hover{background:#d9eee7;text-decoration-style:solid}.statement{border-left:3px solid #398276;background:#f5f8f7;padding:16px 18px;margin:16px 0 23px}
+article details{border-top:1px solid #d7dfde;padding:12px 0}article summary{font-weight:600;color:#25524f;cursor:pointer;font-size:14px}
+article details pre{padding:12px 0 8px;font-size:13px}article details[open]>summary{margin-bottom:5px}
+.adjacent{display:flex;gap:15px;justify-content:space-between;border-top:1px solid #d7dfde;padding:22px 0 8px;margin-top:16px;font-size:14px}
+.adjacent a:last-child{text-align:right;margin-left:auto}.adjacent a{text-decoration:none;max-width:49%}
+aside{position:fixed;inset:0 0 0 auto;width:min(660px,49%);background:#fff;box-shadow:-10px 0 32px #192e3c1a;border-left:1px solid #b9cbc5;overflow:auto;z-index:2}
+aside article{padding:22px 26px 60px;overflow-wrap:anywhere}aside h2{font:500 23px/1.25 Georgia,serif;margin:8px 0 18px}
+aside .bar{display:flex;align-items:center;gap:16px;position:sticky;top:0;padding:13px 24px;background:#f1f6f4;border-bottom:1px solid #d8e4df;font-size:14px}
+.bar button{background:none;border:0;padding:4px 0;color:#006359;font:inherit;cursor:pointer}.bar button:last-child{margin-left:auto}
+#mobile{display:none}small{font-size:13px}mark{color:inherit;background:#faefbe}.scope{font-size:14px;color:#405256}
+.locations{margin:17px 0 19px;border-top:1px solid #d5deda}
+.cite{display:flex;gap:10px 18px;align-items:baseline;flex-wrap:wrap;padding:11px 0 3px;font:600 14px/1.4 system-ui}
+.cite a{white-space:nowrap}.related{display:flex;flex-wrap:wrap;gap:4px 15px;margin:5px 0 8px}
+.related a{font:12px/1.5 'DejaVu Sans Mono',Consolas,monospace;overflow-wrap:anywhere;min-width:0}
+nav .paperMenu>summary{color:#00655e;margin:16px 7px}
+nav .paperMenu{border-bottom:1px solid #c4d4ce}
+nav .paperMenu[open]{padding-bottom:14px}
+@media(min-width:1230px){body.inspect #layout{margin-right:min(42%,620px);grid-template-columns:222px minmax(0,1fr)}body.inspect main{padding:24px}aside{width:min(42%,620px)}}
+@media(max-width:860px){header{gap:9px;padding:15px 16px}header small{display:none}header strong{font-size:18px}header a{font-size:13px}
+#layout{display:block}#mobile{display:block;cursor:pointer;font:600 14px/1.5 system-ui;padding:9px 7px}nav{padding:4px 10px;position:static;height:auto;border-bottom:1px solid #dbe2df}
+nav:not(.open) #contents{display:none}nav.open #contents{max-height:62vh;overflow:auto;padding:8px 4px 18px}
+main{padding:22px 16px}h1{font-size:27px}pre{font-size:12.5px}.statement{padding:12px 10px}aside{inset:auto 0 0;width:100%;max-height:77vh;border-top:1px solid #83a39c}aside article{padding:12px 16px 24px}}
+@media print{header,nav,aside,.adjacent{display:none}#layout{display:block}main{padding:0}pre{font-size:10pt}}
+</style>
+<header><strong>Quantum channel discrimination</strong><small>Lean 4.33.1 · 26 pages</small><a href="paper/Quantum_Discrimination_and_Memory.pdf">Paper</a></header>
+<div id="layout">
+<nav aria-label="Theorem index"><div id="mobile" role="button" tabindex="0" aria-expanded="false">Contents and search</div>
+<div id="contents"><input type="search" placeholder="Equation, section or name" aria-label="Search the paper and Lean declarations"><div id="index"></div></div></nav>
+<main id="page"><noscript>The plain-text index is in docs/Statements.md.</noscript></main>
+</div>
+<aside hidden aria-label="Source definition"><div class="bar"><button id="back">Back</button><a id="promote">Open in main view</a><button id="close">Close</button></div><div id="inspector"></div></aside>
+<script id="data" type="application/json">/*LEAN_INDEX*/</script>
+<script>
+'use strict';
+const {files, symbols, refs, signatures, groups, chapters, locations, pdf}=JSON.parse(document.querySelector('#data').textContent);
+const $=s=>document.querySelector(s), paper='Quantum.Paper.', names=Object.keys(symbols);
+const titles={}, sections={}, order=[], rows=Object.values(locations).flat();
+for(const [chapter,entries] of Object.entries(chapters)) for(const [short,title] of Object.entries(entries)){
+  titles[paper+short]=title; sections[paper+short]=chapter; order.push(paper+short);
+}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+function link(name,title){const a=el('a',title||titles[name]||name.slice(8));a.href='#'+encodeURIComponent(name);return a}
+function topic(name){return sections[name]||Object.keys(groups).find(g=>groups[g].includes(name))||'Source declaration'}
+function disclosure(label,content){const d=el('details');d.append(el('summary',label),content);return d}
+function refLink(row){
+  const a=el('a',row.label+' · p. '+row.page);
+  a.href=pdf+'#page='+row.page;a.target='_blank';a.rel='noopener';return a;
+}
+function atPaper(row){
+  if(!row.targets.length){
+    const a=refLink(row);
+    a.textContent=row.label+' · '+row.subject+' (PDF, p. '+row.page+')';
+    a.title=row.note;a.dataset.label=row.label;return a;
+  }
+  const a=link(row.targets[0],row.label+' · '+row.subject);
+  a.title='Page '+row.page;a.dataset.label=row.label;return a;
+}
+function paperLinks(name){
+  const list=rows.filter(r=>r.targets.includes(name)),box=el('section',null,'locations');
+  for(const row of list){
+    const head=el('div',null,'cite');head.append(refLink(row),el('span',row.subject));
+    const note=el('div',row.note,'scope');box.append(head,note);
+    const related=row.targets.filter(n=>n!==name);
+    if(related.length){
+      const more=el('div',null,'related');
+      for(const next of related)more.append(link(next,next.slice(8)));
+      box.append(more);
+    }
+  }
+  return box;
+}
+function index(){
+  const menu=$('#index'), q=$('input').value.toLowerCase().trim(), current=decodeURIComponent(location.hash.slice(1))||paper+'theorem1';menu.replaceChildren();
+  if(q){
+    const query=q.replace(/^eq(?:uation)?\.?\s*/,'').replace(/^appendix\s+/,'');
+    const matches=rows.filter(r=>(r.label+' '+r.subject).toLowerCase().includes(query));
+    if(matches.length){
+      menu.append(el('h2','In the paper'));
+      for(const row of matches)menu.append(atPaper(row));
+    }
+    const terms=q.split(/\s+/), found=names.filter(n=>terms.every(t=>(n+' '+(titles[n]||'')+' '+symbols[n][0]).toLowerCase().includes(t)));
+    found.sort((a,b)=>Number(!!titles[b])-Number(!!titles[a])||a.length-b.length||a.localeCompare(b));
+    if(found.length||!matches.length)menu.append(el('h2',found.length+' declarations'));
+    for(const n of found)menu.append(link(n,n.slice(8)));
+  }else{
+    const paperList=el('div');
+    for(const [title,group] of Object.entries(locations)){
+      const list=el('div');for(const row of group)list.append(atPaper(row));
+      paperList.append(disclosure(title,list));
+    }
+    const paperMenu=disclosure('Browse by paper location',paperList);
+    paperMenu.className='paperMenu';menu.append(paperMenu);
+    for(const [chapter, entries] of Object.entries(chapters)){
+      menu.append(el('h2',chapter));for(const name in entries)menu.append(link(paper+name));
+    }
+    const all=el('div');for(const [group,keys] of Object.entries(groups).slice(1)){
+      const list=el('div'); for(const n of keys)list.append(link(n));const d=disclosure(group,list);d.open=keys.includes(current);all.append(d);
+    }
+    const more=disclosure('Supporting statements',all);more.open=!!signatures[current]&&!titles[current];menu.append(more);
+  }
+  for(const a of menu.querySelectorAll('a'))if(decodeURIComponent(a.hash.slice(1))===current)a.setAttribute('aria-current','page');
+}
+function source(path,from,to,stop=null,start=0){
+  const pre=el('pre');
+  for(let i=from;i<=to;i++){
+    const line=files[path][i];let cursor=i===from?start:0, end=i===to&&stop!==null?stop:line.length;
+    for(const [a,b,n] of refs[path]?.[i]||[]){
+      if(a<cursor||b>end)continue;
+      pre.append(line.slice(cursor,a));const term=link(n,line.slice(a,b));term.title=n;term.dataset.inspect=n;pre.append(term);cursor=b;
+    }
+    pre.append(line.slice(cursor,end)+(i===to?'':'\n'));
+  }
+  return pre;
+}
+function article(name,side){
+  const [path,start,end,row]=symbols[name], lines=files[path], node=el('article');
+  node.append(el('div',topic(name),'crumb'),el(side?'h2':'h1',titles[name]||name.slice(8)),el('div',name,'identifier'));
+  const note=lines.slice(start,row+1).join('\n').match(/\/--([\s\S]*?)-\//);
+  if(note)node.append(el('p',note[1].replace(/`/g,'').trim().replace(/\s+/g,' ')));
+  if(!side){
+    const catalogue=paperLinks(name);
+    if(catalogue.childElementCount)node.append(catalogue);
+  }
+  const isTheorem=/\b(theorem|lemma)\b/.test(lines[row]);
+  let last=end, stop=null;
+  if(isTheorem){
+    for(let i=row;i<=end;i++){
+      const sep=lines[i].match(/\s+:=\s*(?:by\b|$|fun\b|rfl\b|⟨|[A-Z][\w.]*\.)/);
+      if(sep&&!lines[i].trimStart().startsWith('let ')){last=i;stop=sep.index;break;}
+    }
+  }
+  const body=source(path,row,last,stop);body.className='statement';node.append(body);
+  if(signatures[name])node.append(disclosure('Full type with implicit parameters',el('pre',signatures[name])));
+  if(isTheorem&&stop!==null)node.append(disclosure('Proof',source(path,last,end,null,lines[last].indexOf(':=',stop))));
+  const complete=disclosure('Source file · '+path+' · line '+(row+1),el('div'));
+  complete.addEventListener('toggle',()=>{if(complete.open&&!complete.lastChild.childNodes.length){
+    const here=source(path,start,end);here.className='statement';
+    complete.lastChild.append(source(path,0,start-1),here,source(path,end+1,lines.length-1));
+    here.scrollIntoView({block:'center'});
+  }});node.append(complete);
+  return node;
+}
+let trail=[], origin;
+function peek(name){
+  if(!trail.length)origin=document.activeElement;
+  trail.push(name);$('aside').hidden=false;document.body.classList.add('inspect');
+  $('#back').hidden=trail.length<2;$('#promote').href='#'+encodeURIComponent(name);
+  $('#inspector').replaceChildren(article(name,true));$('aside').scrollTop=0;$('#close').focus({preventScroll:true});
+}
+function closePanel(){trail=[];$('aside').hidden=true;document.body.classList.remove('inspect');origin?.focus({preventScroll:true})}
+function show(){
+  const hash=decodeURIComponent(location.hash.slice(1));const name=Object.hasOwn(symbols,hash)?hash:paper+'theorem1';
+  closePanel();$('#page').replaceChildren(article(name,false));document.title=(titles[name]||name)+' · Quantum discrimination';
+  const i=order.indexOf(name);const pair=el('div',null,'adjacent');
+  if(i>0)pair.append(link(order[i-1],'← '+titles[order[i-1]]));
+  if(i>=0&&i+1<order.length)pair.append(link(order[i+1],titles[order[i+1]]+' →'));
+  if(i<0)pair.append(link(paper+'theorem1','Return to Theorem 1'));
+  $('#page').append(pair);index();$('nav').classList.remove('open');$('#mobile').setAttribute('aria-expanded','false');
+  const selected=$('nav [aria-current]:not([data-label])');if(selected&&innerWidth>860)selected.scrollIntoView({block:'nearest'});
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a');if(!a||event.metaKey||event.ctrlKey||event.shiftKey)return;
+  if(a.dataset.inspect){event.preventDefault();peek(a.dataset.inspect)}else if(a.hash&&a.hash===location.hash){event.preventDefault();show()}
+});
+$('#back').onclick=()=>{trail.pop();peek(trail.pop())};$('#close').onclick=closePanel;
+$('input').addEventListener('input',index);
+$('#mobile').onclick=()=>$('#mobile').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+$('#mobile').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#mobile').click()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&trail.length)closePanel()});
+window.addEventListener('hashchange',show);show();
+</script>
+</html>

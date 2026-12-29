@@ -1,0 +1,190 @@
+@media(min-width:1001px) and (min-height:900px){
+ #plot{min-height:clamp(540px,calc(100dvh - 397px),746px)}
+ .lab #plot{min-height:clamp(478px,calc(100dvh - 454px),686px)}
+ #headline{font-size:43px}
+ #article{padding-top:8px}
+ #formula{margin:29px 0}
+ #copy{font-size:17px}
+}
+@media(max-height:805px) and (min-width:946px){
+ .top{min-height:60px}
+ #sections{margin-bottom:12px}
+ #sections button{min-height:46px}
+ #headline{font-size:34px;margin:15px 0}
+ #copy{font-size:15px;line-height:1.55}
+ #note{font-size:14px;line-height:1.55}
+ #formula{margin:15px 0;min-height:55px;font-size:17px}
+ #plot{min-height:clamp(325px,calc(100dvh - 338px),590px)}
+ .lab #plot{min-height:clamp(269px,calc(100dvh - 394px),540px)}
+ .lab #headline{font-size:27px;margin:9px 0}
+ .lab #copy,.lab #note{font-size:13px}
+ .lab #controls{gap:9px}
+ .lab aside{padding-top:5px}
+ .lab #article{padding-bottom:9px}
+ .more{padding-top:7px;min-height:39px}
+ #transport{margin-top:11px;min-height:65px}
+ footer{min-height:44px}
+}
+@media(max-width:1130px){
+ .wrap{width:94%}
+ #workspace{--space:23px;grid-template-columns:minmax(0,1.83fr) minmax(340px,1fr)}
+ #home h1{font-size:24px}
+ #home{gap:9px}
+ .refs{gap:18px}
+ .refs a{padding-left:15px}
+ #keys{gap:10px 14px}
+ .key{font-size:12px}
+ #headline{font-size:34px}
+ .lab #headline{font-size:27px}
+ #sections button{font-size:13px;gap:8px}
+ .switch button{padding:7px 10px}
+ #copy{font-size:15px}
+ .lab .more{font-size:12px}
+ .more button{gap:6px}
+ .options button{padding:3px 8px}
+}
+@media(max-width:945px){
+ .top{min-height:59px}
+ .refs button span{display:none}
+ .wrap{max-width:780px;width:92%}
+ #sections{margin-bottom:9px}
+ #sections button{min-height:49px;gap:6px}
+ #workspace{grid-template-areas:'fig' 'player' 'reading';grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ .lab #workspace{grid-template-areas:'fig' 'reading' 'player'}
+ figure{padding-right:0}
+ #plot,.lab #plot{aspect-ratio:1.71;min-height:0;flex:none}
+ #transport{min-height:65px;margin-top:8px;gap:14px}
+ .stageHead{min-height:37px}
+ figcaption,.lab figcaption{min-height:37px;font-size:16px;padding:3px 0}
+ aside{padding:17px 0 0;border:0}
+ .lab aside{border-top:1px solid var(--line);margin-top:8px}
+ #headline,.lab #headline{font-size:29px;margin:12px 0}
+ #article{padding:0 0 17px}
+ #copy,#note,.lab #copy,.lab #note{font-size:15px;line-height:1.5}
+ #formula,.lab #formula{margin:12px 0;min-height:16px;font-size:17px}
+ .more{padding-top:4px}
+ footer{margin-top:10px;padding:15px 0;border-top:1px solid var(--line)}
+ footer a{max-width:63%;font-size:13px}
+ .lab footer{margin-top:0;border:0}
+ .focus #workspace,.lab.focus #workspace{grid-template-areas:'fig' 'player';grid-template-rows:1fr auto}
+ .focus #plot{flex:1;aspect-ratio:auto}
+}
+@media(max-width:690px){
+ .top{display:grid;grid-template-columns:1fr auto;gap:0 8px}
+ #modes{position:static;transform:none;grid-column:span 2;border:0;border-top:1px solid var(--line);border-radius:0;order:3;padding:6px 0}
+ #modes button{flex:1;padding:6px 7px}
+ #sections button{font-size:12px;line-height:1.2;min-height:46px;text-wrap:balance}
+ #sections b{display:none}
+ #home{min-height:50px;justify-content:start}
+ #home h1{font-size:22px}
+ #home canvas{width:36px;height:31px}
+ .refs{gap:10px;font-size:13px}
+ .refs button{width:28px}
+ .refs a{padding-left:12px;gap:4px}
+ #transport{gap:10px;min-height:57px}
+ .buttons,.speeds{gap:1px}
+ #play{width:37px;height:37px}
+ #elapsed{font-size:11px}
+ .speed select{font-size:12px;min-width:50px}
+ .icon{width:29px;height:32px}
+ #plot,.lab #plot{aspect-ratio:1.38}
+ .key{font-size:11px;gap:5px}
+ .key:before{width:12px}
+ #keys{gap:7px 12px}
+ #underplot{gap:6px}
+ .options button{font-size:12px;padding:4px 7px}
+ .bar{padding:14px 20px}
+ .bar h2{font-size:22px}
+ #drawer-text{padding:15px 20px 30px;font-size:14px}
+ footer a{display:none}
+ footer{justify-content:center}
+ #rail{gap:2px}
+ #headline,.lab #headline{font-size:26px;text-wrap:pretty}
+ #copy,#note,.lab #copy,.lab #note{font-size:14px}
+}
+@media(max-width:510px){
+ #sections button{font-size:11.5px;min-height:41px}
+ #elapsed{display:none}
+ #keys{gap:6px 11px}
+ .key{font-size:10.5px}
+ .refs{gap:7px}
+ #transport{gap:6px}
+ #home h1{font-size:20px}
+ .bar{gap:0}
+ figcaption,.lab figcaption{min-height:38px;font-size:14px}
+ #plot,.lab #plot{aspect-ratio:1.19}
+ .stageHead{margin-bottom:3px;min-height:32px}
+ .stageHead .actions{gap:2px}
+ .options button{padding:4px 6px}
+ .act{padding:6px 9px;font-size:12px}
+ #underplot:not(:empty){min-height:37px}
+ #formula,.lab #formula{font-size:16px}
+}
+@media(max-width:360px){
+ #home canvas{width:28px}
+ #home{gap:5px}
+ #home h1{font-size:18px}
+ #sections button{font-size:10.8px}
+ .overline{gap:7px}
+ .more{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:510px){
+ #home{gap:7px}
+ #home h1{font-size:18px;white-space:nowrap}
+ #home canvas{width:32px;height:28px}
+ .refs{gap:3px}
+ .refs button{width:29px}
+ .refs a{padding-left:7px;margin-left:3px}
+ #tips{font-size:11px}
+}
+@media(max-width:375px){
+ #home h1{font-size:16px}
+ #home canvas{width:26px;height:24px}
+ .refs button{width:24px}
+ .refs a{font-size:12px;margin-left:0;padding-left:5px}
+ .refs svg{width:15px}
+ .refs a svg{display:none}
+ #sections button{font-size:10.5px}
+}
+#sections .compact,#mobile-title{display:none}
+#sections svg{width:16px;height:16px}
+#formula,#note{transition:opacity .5s}
+#formula.anticipated,#note.anticipated{opacity:.12}
+@media(max-width:945px){
+ body:not(.lab) #mobile-title{display:block;font:530 25px/1.1 var(--serif);text-align:center;text-wrap:balance;margin:6px 0 8px}
+ body:not(.lab) #headline{display:none}
+ body:not(.lab) .overline{margin:0 0 9px}
+ body:not(.lab) #plot{aspect-ratio:1.78}
+ body:not(.lab) #caption{min-height:52px}
+ .focus:not(.lab) #plot{aspect-ratio:auto}
+}
+@media(max-width:690px){
+ #sections .wide{display:none}
+ #sections .compact{display:inline}
+ #sections button{white-space:normal}
+ body:not(.lab) #plot{aspect-ratio:1.32}
+ body:not(.lab) #mobile-title{font-size:22px}
+ #sections button[data-main]{gap:1px}
+ .switch button{font-size:13px}
+}
+@media(max-width:510px){
+ body:not(.lab) #plot{aspect-ratio:1.26}
+ body:not(.lab) #mobile-title{font-size:21px;margin-top:4px}
+ #sections button{font-size:11px}
+ body:not(.lab) #caption{min-height:60px;font-size:15px}
+ #keys{gap:9px}
+}
+@media(max-width:360px){
+ #sections button{font-size:10px}
+ #sections svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #formula,#note{transition:none}
+}
+.math-part{transition:opacity .45s;white-space:nowrap}
+.math-part+.math-part{margin-left:.33em}
+.math-part.latent{opacity:0}
+#formula.anticipated,#note.anticipated{opacity:0}
+.options.phase button{min-width:108px}
+@media(max-width:365px){.math-part{font-size:14px}}

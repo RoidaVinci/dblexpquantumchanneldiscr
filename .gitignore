@@ -1,0 +1,11 @@
+/.lake/
+/logs/*
+!/logs/*.txt
+__pycache__/
+*.pyc
+/local
+*.olean
+*.ilean
+*.olean.*
+*.trace
+.DS_Store

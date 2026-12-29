@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Quantum Feedback · One qubit of memory</title>
+<meta name="description" content="Simulation of quantum channel discrimination with a two-spin detector and one memory qubit.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<button id="home" aria-label="Quantum Feedback, opening scene"><canvas id="mark" width="156" height="126"></canvas><h1>Quantum Feedback</h1></button>
+<div id="modes" class="switch" role="group" aria-label="Mode"><button data-mode="watch"><i data-ic="Film"></i>Watch</button><button data-mode="explore"><i data-ic="SlidersHorizontal"></i>Explore</button><button data-mode="theory"><i data-ic="Network"></i>Theory</button></div>
+<nav class="refs" aria-label="References">
+<button data-open="protocol" aria-label="Protocol"><i data-ic="ListOrdered"></i><span>Protocol</span></button>
+<button data-open="notation" aria-label="Notation"><i data-ic="Sigma"></i><span>Notation</span></button>
+<a data-pdf="1" class="paper" aria-label="Paper PDF, opens in a new tab">Paper<i data-ic="ArrowUpRight"></i></a>
+</nav></div></header>
+<main class="wrap">
+<section id="regimes" aria-label="The three error regimes" hidden></section>
+<nav id="sections" aria-label="Chapters"></nav>
+<div id="workspace">
+<figure>
+<div id="mobile-title" aria-hidden="true"></div>
+<div class="stageHead"><div id="keys"></div><div class="actions">
+<button id="recenter" class="icon" data-ic="RotateCcw" aria-label="Reset view" hidden></button>
+<button id="expand" class="icon" data-ic="Maximize2" aria-label="Expand figure"></button></div></div>
+<div id="plot"><canvas id="scene" role="img" aria-describedby="caption"></canvas><div id="floatlabel" hidden></div></div>
+<div id="underplot"></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<aside>
+<div id="article"><div class="overline"><span id="topic"></span><i></i><a data-pdf="1" id="reference"></a></div>
+<h2 id="headline"></h2>
+<div id="copy"></div>
+<div id="formula"></div>
+<div id="note"></div></div>
+<div id="controls"></div>
+<div class="more"><button data-open="derivation" id="derive"><i data-ic="BookOpen"></i>Derivation</button><button id="jump"></button></div>
+</aside>
+<div id="transport" role="group" aria-label="Playback">
+<div class="buttons">
+<button id="prev" class="icon" data-ic="SkipBack" aria-label="Previous scene"></button>
+<button id="play" class="icon" aria-label="Play"></button>
+<button id="next" class="icon" data-ic="SkipForward" aria-label="Next scene"></button>
+</div>
+<div id="timeline">
+<div id="rail"></div>
+<input type="range" aria-label="Film position" id="scrub" min="0" step=".05" value="0">
+<span id="hint" hidden></span>
+</div>
+<output id="elapsed"></output>
+<div class="speeds">
+<label class="speed"><select id="rate" aria-label="Speed">
+<option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><i data-ic="ChevronDown"></i></label>
+<button id="reset" class="icon" data-ic="RotateCcw" aria-label="Restart film"></button>
+</div></div>
+</div>
+<footer><button data-open="about"><i data-ic="Info"></i>About the experiment</button><a data-pdf="1">Doubly Exponential Quantum Channel Discrimination with One Qubit of Memory</a></footer>
+</main>
+<dialog id="drawer" aria-labelledby="drawer-title">
+<div class="bar"><h2 id="drawer-title"></h2><button id="close" data-ic="X" class="icon" aria-label="Close"></button></div>
+<div id="drawer-text"></div>
+</dialog>
+<div id="tips" role="tooltip" hidden></div>
+<noscript>This experiment requires JavaScript.</noscript>
+<script type="application/octet-stream" id="paper-data">/*PDF*/</script>
+<script type="text/plain" id="notices">/*NOTICES*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

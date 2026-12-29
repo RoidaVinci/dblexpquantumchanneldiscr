@@ -1,0 +1,10 @@
+*.lean text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.png binary
+*.csv -text
+Read.html -text -diff linguist-generated=true
+docs/Statements.md text eol=lf linguist-generated=true
+docs/Equations.md text eol=lf linguist-generated=true
+logs/*.txt text eol=lf linguist-generated=true
